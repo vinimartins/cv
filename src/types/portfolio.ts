@@ -1,4 +1,5 @@
 export type Language = 'en' | 'pt';
+export type LanguagePreference = Language | 'auto';
 
 export type StageId = 'routing' | 'hexagonal' | 'quality' | 'hitl';
 

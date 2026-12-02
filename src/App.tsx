@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { PORTFOLIO_CONTENT, PROFILE_LINKS } from './data/portfolioContent';
-import { Language } from './types/portfolio';
+import { Language, LanguagePreference } from './types/portfolio';
 import {
   applyThemeToDocument,
   resolveInitialTheme,
@@ -17,8 +17,18 @@ import { ExperienceSection } from './components/ExperienceSection';
 import { StackMatrix } from './components/StackMatrix';
 import { ContactFooter } from './components/ContactFooter';
 
-export default function App() {
-  const [lang, setLang] = useState<Language>('en');
+interface AppProps {
+  initialLang?: Language;
+  persistLanguage?: boolean;
+}
+
+export default function App({
+  initialLang = 'en',
+  persistLanguage = false,
+}: AppProps) {
+  const [lang, setLang] = useState<Language>(initialLang);
+  const [languagePreference, setLanguagePreference] =
+    useState<LanguagePreference>('auto');
   const [theme, setTheme] = useState<ThemeMode>(() => {
     try {
       return resolveInitialTheme(window.localStorage.getItem(THEME_STORAGE_KEY));
@@ -34,6 +44,24 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
   }, [lang]);
+
+  useEffect(() => {
+    if (!persistLanguage) {
+      return;
+    }
+
+    const preference = document.cookie
+      .split(';')
+      .map((part) => part.trim())
+      .find((part) => part.startsWith('portfolio-language='))
+      ?.slice('portfolio-language='.length);
+
+    if (preference === 'pt' || preference === 'en') {
+      // An explicitly opened locale route should keep its own language active,
+      // even when the previous root-route preference points to the other locale.
+      setLanguagePreference(preference === lang ? preference : lang);
+    }
+  }, [lang, persistLanguage]);
 
   useEffect(() => {
     applyThemeToDocument(theme, document.documentElement);
@@ -57,6 +85,33 @@ export default function App() {
 
   const handleToggleTheme = () => {
     setTheme((prev) => toggleThemeMode(prev));
+  };
+
+  const handleChangeLanguage = (nextPreference: LanguagePreference) => {
+    setLanguagePreference(nextPreference);
+
+    if (!persistLanguage) {
+      if (nextPreference !== 'auto') {
+        setLang(nextPreference);
+      }
+      return;
+    }
+
+    try {
+      const secureCookie = window.location.protocol === 'https:' ? '; Secure' : '';
+      if (nextPreference === 'auto') {
+        document.cookie = `portfolio-language=; Max-Age=0; Path=/; SameSite=Lax${secureCookie}`;
+        window.location.assign(`/${window.location.search}${window.location.hash}`);
+        return;
+      }
+
+      setLang(nextPreference);
+      document.cookie = `portfolio-language=${nextPreference}; Max-Age=15552000; Path=/; SameSite=Lax${secureCookie}`;
+      const localizedPath = `/${nextPreference}/${window.location.search}${window.location.hash}`;
+      window.history.replaceState(window.history.state, '', localizedPath);
+    } catch {
+      // Keep the in-page language switch usable if persistence is unavailable.
+    }
   };
 
   const handleCopyEmail = async () => {
@@ -83,7 +138,9 @@ export default function App() {
     <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors duration-150 dark:bg-[#0B0F19] dark:text-slate-100">
       <Header
         lang={lang}
-        onChangeLang={setLang}
+        languagePreference={languagePreference}
+        showAutoLanguage={persistLanguage}
+        onChangeLang={handleChangeLanguage}
         theme={theme}
         onToggleTheme={handleToggleTheme}
         nav={copy.nav}
@@ -93,6 +150,7 @@ export default function App() {
         <HeroSection
           hero={copy.hero}
           lang={lang}
+          theme={theme}
           onDownloadResume={handleResumeDownloaded}
         />
         <SmithOrchestrator orchestrator={copy.orchestrator} />

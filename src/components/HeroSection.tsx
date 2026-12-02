@@ -1,20 +1,137 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDownRight, ChevronDown, Download, ExternalLink, Layers } from 'lucide-react';
+import { ArrowDownRight, ChevronDown, Download, ExternalLink } from 'lucide-react';
 import { Language, PortfolioCopy } from '../types/portfolio';
 import { PROFILE_LINKS } from '../data/portfolioContent';
 import { triggerResumeDownload } from '../utils/pdfGenerator';
+import { ThemeMode } from '../utils/theme';
+import { PointerReactiveBackground } from './PointerReactiveBackground';
+import profilePhoto from '../assets/images/vinicius-manara-profile.jpg?url';
 
 interface HeroSectionProps {
   hero: PortfolioCopy['hero'];
   lang: Language;
+  theme: ThemeMode;
   onDownloadResume?: (downloadLang: Language) => void;
 }
 
-const HERO_VISUAL_PATH = '/src/assets/images/hero_agent_architecture_1796125675545.jpg';
+function ArchitectureDiagram({ lang }: { lang: Language }) {
+  const labels =
+    lang === 'pt'
+      ? {
+          architecture: 'NÚCLEO HEXAGONAL',
+          primary: 'PROVEDOR PRINCIPAL',
+          fallback: 'ROTA DE RESERVA',
+          quality: 'GATE DE QUALIDADE',
+          human: 'APROVAÇÃO HUMANA',
+          orchestrator: 'ORQUESTRADOR',
+        }
+      : {
+          architecture: 'HEXAGONAL CORE',
+          primary: 'PRIMARY PROVIDER',
+          fallback: 'FALLBACK ROUTE',
+          quality: 'QUALITY GATE',
+          human: 'HUMAN APPROVAL',
+          orchestrator: 'ORCHESTRATOR',
+        };
 
-export function HeroSection({ hero, lang, onDownloadResume }: HeroSectionProps) {
+  return (
+    <>
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse at 50% 42%, rgba(34, 211, 238, 0.13), transparent 48%), linear-gradient(145deg, #0b1220 0%, #111a2b 52%, #0a101b 100%)',
+        }}
+      />
+      <svg
+        viewBox="0 0 500 400"
+        preserveAspectRatio="xMidYMid meet"
+        aria-hidden="true"
+        data-testid="architecture-diagram"
+        className="absolute inset-0 h-full w-full"
+      >
+        <defs>
+          <pattern id="architecture-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+            <path d="M32 0H0V32" fill="none" stroke="#94a3b8" strokeOpacity="0.075" />
+          </pattern>
+          <linearGradient id="architecture-hub" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#123344" />
+            <stop offset="1" stopColor="#121c31" />
+          </linearGradient>
+          <filter id="architecture-glow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="5" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <rect width="500" height="400" fill="url(#architecture-grid)" />
+        <path
+          d="M250 30 422 83 452 194 250 352 48 194 78 83Z"
+          fill="none"
+          stroke="#64748b"
+          strokeDasharray="4 9"
+          strokeOpacity="0.32"
+        />
+
+        <g fill="none" strokeLinecap="round">
+          <path d="M188 110C202 110 204 148 213 170" stroke="#a78bfa" strokeWidth="2" />
+          <path d="M312 110C298 110 296 148 287 170" stroke="#22d3ee" strokeWidth="2" />
+          <path d="M213 231C201 244 185 246 164 259" stroke="#34d399" strokeWidth="2" />
+          <path d="M287 231C299 244 315 246 336 259" stroke="#fbbf24" strokeWidth="2" />
+        </g>
+        <g filter="url(#architecture-glow)">
+          <circle cx="202" cy="132" r="3" fill="#c4b5fd" />
+          <circle cx="298" cy="132" r="3" fill="#67e8f9" />
+          <circle cx="190" cy="244" r="3" fill="#6ee7b7" />
+          <circle cx="310" cy="244" r="3" fill="#fcd34d" />
+        </g>
+
+        <g>
+          <rect x="28" y="78" width="160" height="64" rx="15" fill="#111a2b" stroke="#8b5cf6" strokeOpacity="0.62" />
+          <circle cx="49" cy="101" r="5" fill="#a78bfa" />
+          <text x="64" y="105" fill="#f8fafc" fontSize="13" fontWeight="700" fontFamily="ui-sans-serif, system-ui">Claude</text>
+          <text x="45" y="125" fill="#a5b4fc" fontSize="8" letterSpacing="1.1" fontFamily="ui-monospace, monospace">{labels.primary}</text>
+
+          <rect x="312" y="78" width="160" height="64" rx="15" fill="#111a2b" stroke="#06b6d4" strokeOpacity="0.62" />
+          <circle cx="333" cy="101" r="5" fill="#22d3ee" />
+          <text x="348" y="105" fill="#f8fafc" fontSize="13" fontWeight="700" fontFamily="ui-sans-serif, system-ui">Codex</text>
+          <text x="329" y="125" fill="#a5f3fc" fontSize="8" letterSpacing="1.1" fontFamily="ui-monospace, monospace">{labels.fallback}</text>
+
+          <rect x="28" y="245" width="160" height="64" rx="15" fill="#111a2b" stroke="#10b981" strokeOpacity="0.62" />
+          <circle cx="49" cy="268" r="5" fill="#34d399" />
+          <text x="64" y="272" fill="#f8fafc" fontSize="11" fontWeight="700" fontFamily="ui-sans-serif, system-ui">QA</text>
+          <text x="45" y="292" fill="#a7f3d0" fontSize="8" letterSpacing="1.1" fontFamily="ui-monospace, monospace">{labels.quality}</text>
+
+          <rect x="312" y="245" width="160" height="64" rx="15" fill="#111a2b" stroke="#f59e0b" strokeOpacity="0.62" />
+          <circle cx="333" cy="268" r="5" fill="#fbbf24" />
+          <text x="348" y="272" fill="#f8fafc" fontSize="11" fontWeight="700" fontFamily="ui-sans-serif, system-ui">HITL</text>
+          <text x="329" y="292" fill="#fde68a" fontSize="8" letterSpacing="1.1" fontFamily="ui-monospace, monospace">{labels.human}</text>
+        </g>
+
+        <path
+          d="M250 148 300 176V232L250 260 200 232V176Z"
+          fill="url(#architecture-hub)"
+          stroke="#22d3ee"
+          strokeWidth="1.5"
+          strokeOpacity="0.8"
+        />
+        <path d="M250 163 286 183V225L250 245 214 225V183Z" fill="none" stroke="#67e8f9" strokeOpacity="0.22" />
+        <text x="250" y="201" fill="#f8fafc" textAnchor="middle" fontSize="17" fontWeight="800" letterSpacing="2" fontFamily="ui-sans-serif, system-ui">SMITH</text>
+        <text x="250" y="219" fill="#67e8f9" textAnchor="middle" fontSize="8" letterSpacing="1.15" fontFamily="ui-monospace, monospace">{labels.orchestrator}</text>
+
+        <rect x="160" y="30" width="180" height="22" rx="11" fill="#0f172a" stroke="#334155" />
+        <circle cx="175" cy="41" r="3" fill="#22d3ee" />
+        <text x="187" y="44" fill="#cbd5e1" fontSize="8" letterSpacing="1.2" fontFamily="ui-monospace, monospace">{labels.architecture}</text>
+      </svg>
+    </>
+  );
+}
+
+export function HeroSection({ hero, lang, theme, onDownloadResume }: HeroSectionProps) {
   const [resumeMenuOpen, setResumeMenuOpen] = useState(false);
-  const [imgFailed, setImgFailed] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -45,21 +162,42 @@ export function HeroSection({ hero, lang, onDownloadResume }: HeroSectionProps) 
   return (
     <section
       id="top"
-      className="relative border-b border-slate-200 bg-dot-matrix py-14 transition-colors duration-150 dark:border-slate-800/80 sm:py-20 lg:py-24"
+      className="relative isolate border-b border-slate-200 bg-dot-matrix py-14 transition-colors duration-150 dark:border-slate-800/80 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <PointerReactiveBackground theme={theme} />
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left column: Typographic hierarchy & CTAs */}
           <div className="flex flex-col justify-center lg:col-span-7">
-            <div className="mb-5 flex items-center gap-2.5 text-sm font-medium text-emerald-700 dark:text-emerald-400">
-              <span
-                aria-hidden="true"
-                className="relative flex h-2.5 w-2.5 shrink-0 items-center justify-center"
-              >
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60 dark:bg-emerald-400" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-600 dark:bg-emerald-400" />
-              </span>
-              <span className="tracking-wide">{hero.availability}</span>
+            <div className="mb-6 flex items-center gap-4">
+              <img
+                src={profilePhoto}
+                alt={
+                  lang === 'pt'
+                    ? 'Foto de perfil de Vinícius Manara Martins'
+                    : 'Profile photo of Vinícius Manara Martins'
+                }
+                width={96}
+                height={96}
+                loading="eager"
+                decoding="async"
+                className="h-20 w-20 shrink-0 rounded-full border-2 border-cyan-600/25 object-cover shadow-lg shadow-cyan-950/10 ring-4 ring-white dark:border-cyan-400/30 dark:ring-[#0B0F19] sm:h-24 sm:w-24"
+              />
+              <div className="min-w-0">
+                <p className="mb-1.5 text-sm font-semibold text-slate-900 dark:text-slate-100">
+                  Vinícius Manara Martins
+                </p>
+                <div className="flex items-start gap-2.5 text-sm font-medium text-emerald-700 dark:text-emerald-400">
+                  <span
+                    aria-hidden="true"
+                    className="relative mt-1 flex h-2.5 w-2.5 shrink-0 items-center justify-center"
+                  >
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60 dark:bg-emerald-400" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-600 dark:bg-emerald-400" />
+                  </span>
+                  <span className="tracking-wide">{hero.availability}</span>
+                </div>
+              </div>
             </div>
 
             <h1 className="max-w-2xl text-balance text-[clamp(2.15rem,4vw,3.45rem)] font-bold leading-[1.12] tracking-tight text-slate-900 dark:text-slate-50">
@@ -154,8 +292,6 @@ export function HeroSection({ hero, lang, onDownloadResume }: HeroSectionProps) 
             </div>
 
             <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-slate-500 dark:text-slate-400">
-              <span>Vinícius Manara Martins</span>
-              <span aria-hidden="true">·</span>
               <span>{lang === 'pt' ? 'São Paulo, Brasil' : 'São Paulo, Brazil'}</span>
               <span aria-hidden="true">·</span>
               <span>aeepet.com.br</span>
@@ -163,24 +299,9 @@ export function HeroSection({ hero, lang, onDownloadResume }: HeroSectionProps) 
           </div>
 
           {/* Right column: Matching-height visual architectural showcase */}
-          <div className="lg:col-span-5">
-            <div className="relative h-full min-h-[280px] overflow-hidden rounded-xl border border-slate-200 bg-slate-950 dark:border-slate-800 dark:bg-[#0F1524]">
-              {!imgFailed ? (
-                <img
-                  src={HERO_VISUAL_PATH}
-                  alt={hero.visualCaptionTitle}
-                  referrerPolicy="no-referrer"
-                  onError={() => setImgFailed(true)}
-                  className="h-full w-full object-cover object-center lg:min-h-[380px]"
-                />
-              ) : (
-                <div className="flex h-full min-h-[320px] flex-col items-center justify-center bg-gradient-to-br from-slate-900 via-[#0B0F19] to-slate-900 p-8 text-center">
-                  <Layers className="mb-3 h-10 w-10 text-cyan-400" aria-hidden="true" />
-                  <p className="font-mono text-sm font-medium text-slate-200">
-                    {hero.visualCaptionTitle}
-                  </p>
-                </div>
-              )}
+          <div className="lg:col-span-5 lg:flex lg:items-center">
+            <div className="relative aspect-[5/4] min-h-[260px] w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-950 dark:border-slate-800 dark:bg-[#0F1524]">
+              <ArchitectureDiagram lang={lang} />
 
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0F19]/95 via-[#0B0F19]/25 to-transparent" />
 

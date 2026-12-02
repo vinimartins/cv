@@ -1,0 +1,40 @@
+---
+import App from '../../../../src/App';
+import { PORTFOLIO_CONTENT } from '../../../../src/data/portfolioContent';
+import '../styles.css';
+
+type Language = 'en' | 'pt';
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const copy = PORTFOLIO_CONTENT[lang];
+const documentLanguage = lang === 'pt' ? 'pt-BR' : 'en';
+const pageTitle = `Vinícius Manara Martins — ${copy.hero.headlineAccentA}`;
+const siteUrl = Astro.site ?? new URL('https://resume.vinimanara.workers.dev/');
+const englishUrl = new URL('en/', siteUrl);
+const portugueseUrl = new URL('pt/', siteUrl);
+const canonicalUrl = lang === 'pt' ? portugueseUrl : englishUrl;
+---
+
+<!doctype html>
+<html lang={documentLanguage} class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={copy.hero.subheadline} />
+    <meta name="generator" content={Astro.generator} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={copy.hero.subheadline} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={englishUrl} />
+    <link rel="alternate" hreflang="pt-BR" href={portugueseUrl} />
+    <link rel="alternate" hreflang="x-default" href={englishUrl} />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <App client:load initialLang={lang} persistLanguage={true} />
+  </body>
+</html>

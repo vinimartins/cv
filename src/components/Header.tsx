@@ -1,17 +1,27 @@
 import { useState } from 'react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
-import { Language, PortfolioCopy } from '../types/portfolio';
+import { Language, LanguagePreference, PortfolioCopy } from '../types/portfolio';
 import { ThemeMode } from '../utils/theme';
 
 interface HeaderProps {
   lang: Language;
-  onChangeLang: (lang: Language) => void;
+  languagePreference: LanguagePreference;
+  showAutoLanguage?: boolean;
+  onChangeLang: (preference: LanguagePreference) => void;
   theme: ThemeMode;
   onToggleTheme: () => void;
   nav: PortfolioCopy['nav'];
 }
 
-export function Header({ lang, onChangeLang, theme, onToggleTheme, nav }: HeaderProps) {
+export function Header({
+  lang,
+  languagePreference,
+  showAutoLanguage = false,
+  onChangeLang,
+  theme,
+  onToggleTheme,
+  nav,
+}: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
@@ -34,7 +44,8 @@ export function Header({ lang, onChangeLang, theme, onToggleTheme, nav }: Header
           href="#top"
           className="font-mono text-sm font-semibold tracking-tight text-slate-900 transition-colors hover:text-cyan-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 dark:text-slate-100 dark:hover:text-cyan-400 whitespace-nowrap shrink-0 sm:text-base"
         >
-          VM // AI-First
+          <span className="sm:hidden">VM</span>
+          <span className="hidden sm:inline">VM // AI-First</span>
         </a>
 
         {/* Zone 2: Single-line navigation links */}
@@ -72,15 +83,16 @@ export function Header({ lang, onChangeLang, theme, onToggleTheme, nav }: Header
 
           <div
             role="group"
-            aria-label="Language switcher"
+            aria-label={showAutoLanguage ? 'Language preference' : 'Language switcher'}
             className="inline-flex items-center rounded-lg border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-800 dark:bg-slate-900/90"
           >
             <button
               type="button"
               onClick={() => onChangeLang('en')}
-              aria-pressed={lang === 'en'}
-              className={`min-h-[36px] rounded-md px-2.5 font-mono text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
-                lang === 'en'
+              aria-pressed={showAutoLanguage ? languagePreference === 'en' : lang === 'en'}
+              data-testid="language-en"
+              className={`min-h-[36px] rounded-md px-2 font-mono text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+                (showAutoLanguage ? languagePreference === 'en' : lang === 'en')
                   ? 'border border-cyan-600/25 bg-white text-cyan-700 shadow-xs dark:border-cyan-500/30 dark:bg-cyan-500/15 dark:text-cyan-300 dark:shadow-none'
                   : 'border border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
               }`}
@@ -90,15 +102,32 @@ export function Header({ lang, onChangeLang, theme, onToggleTheme, nav }: Header
             <button
               type="button"
               onClick={() => onChangeLang('pt')}
-              aria-pressed={lang === 'pt'}
-              className={`min-h-[36px] rounded-md px-2.5 font-mono text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
-                lang === 'pt'
+              aria-pressed={showAutoLanguage ? languagePreference === 'pt' : lang === 'pt'}
+              data-testid="language-pt"
+              className={`min-h-[36px] rounded-md px-2 font-mono text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+                (showAutoLanguage ? languagePreference === 'pt' : lang === 'pt')
                   ? 'border border-cyan-600/25 bg-white text-cyan-700 shadow-xs dark:border-cyan-500/30 dark:bg-cyan-500/15 dark:text-cyan-300 dark:shadow-none'
                   : 'border border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
               }`}
             >
               PT
             </button>
+            {showAutoLanguage && (
+              <button
+                type="button"
+                onClick={() => onChangeLang('auto')}
+                aria-pressed={languagePreference === 'auto'}
+                data-testid="language-auto"
+                title="Use automatic language detection"
+                className={`min-h-[36px] rounded-md px-2 font-mono text-[10px] font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+                  languagePreference === 'auto'
+                    ? 'border border-cyan-600/25 bg-white text-cyan-700 shadow-xs dark:border-cyan-500/30 dark:bg-cyan-500/15 dark:text-cyan-300 dark:shadow-none'
+                    : 'border border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
+                }`}
+              >
+                AUTO
+              </button>
+            )}
           </div>
 
           <a
