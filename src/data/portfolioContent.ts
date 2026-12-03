@@ -399,26 +399,6 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioCopy> = {
         'Production systems architected with clean boundaries, strict TypeScript contracts, and autonomous agent workflows.',
       items: [
         {
-          id: 'smith',
-          title: 'SMITH / AEEComando — AI Agent Orchestrator',
-          role: 'Creator & Architect',
-          period: '2024 – Present',
-          summary:
-            'Queue-based multi-agent orchestration engine coordinating specialized agents for architecture, frontend, code review, and testing with step logging and provider fallback.',
-          architectureNote:
-            'Routes work dynamically across Anthropic Claude and OpenAI Codex with deterministic quality gates and mandatory human sign-off for high-risk migrations.',
-          tags: [
-            'Claude API',
-            'OpenAI Codex',
-            'OpenCode',
-            'TypeScript',
-            'Task Queues',
-            'Human-in-the-Loop',
-          ],
-          linkLabel: 'Inspect Orchestrator Above',
-          href: '#architecture',
-        },
-        {
           id: 'aeepet',
           title: 'AEEPET Platform',
           role: 'Founder & Full-Stack Engineer',
@@ -458,19 +438,6 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioCopy> = {
           ],
           linkLabel: 'Ver repositório no GitHub',
           href: 'https://github.com/vinimartins/hexatriage',
-        },
-        {
-          id: 'github',
-          title: 'Outros Projetos no GitHub',
-          role: 'Criador',
-          period: 'Repositórios de Engenharia',
-          summary:
-            'Hexa-Flow, um sistema de arquitetura como código para checar fronteiras hexagonais e duplicação de regras, e o AI-Bridge-Control, uma ponte de controle para agentes de IA. Ambos são repositórios privados.',
-          architectureNote:
-            'Ferramentas de governança arquitetural e de integração com agentes, usadas para manter o código alinhado aos contratos do sistema.',
-          tags: ['TypeScript', 'Arquitetura como Código', 'Hexagonal', 'AI Tooling'],
-          linkLabel: 'Explorar github.com/vinimartins',
-          href: 'https://github.com/vinimartins',
         },
       ],
     },
@@ -1031,26 +998,6 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioCopy> = {
         'Sistemas em produção projetados com limites arquiteturais claros, contratos TypeScript estritos e fluxos autônomos de agentes.',
       items: [
         {
-          id: 'smith',
-          title: 'SMITH / AEEComando — Orquestrador de Agentes de IA',
-          role: 'Criador & Arquiteto',
-          period: '2024 – Atual',
-          summary:
-            'Motor de orquestração multi-agente baseado em filas que coordena agentes especializados para arquitetura, frontend, code review e testes com logs por etapa e fallback de provedor.',
-          architectureNote:
-            'Roteia tarefas dinamicamente entre Anthropic Claude e OpenAI Codex com quality gates determinísticos e aprovação humana obrigatória para migrações de alto risco.',
-          tags: [
-            'Claude API',
-            'OpenAI Codex',
-            'OpenCode',
-            'TypeScript',
-            'Filas de Tarefas',
-            'Human-in-the-Loop',
-          ],
-          linkLabel: 'Explorar Orquestrador Acima',
-          href: '#architecture',
-        },
-        {
           id: 'aeepet',
           title: 'Plataforma AEEPET',
           role: 'Fundador & Engenheiro Full-Stack',
@@ -1090,19 +1037,6 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioCopy> = {
           ],
           linkLabel: 'Ver repositório no GitHub',
           href: 'https://github.com/vinimartins/hexatriage',
-        },
-        {
-          id: 'github',
-          title: 'Outros Projetos no GitHub',
-          role: 'Criador',
-          period: 'Repositórios de Engenharia',
-          summary:
-            'Hexa-Flow, um sistema de arquitetura como código para checar fronteiras hexagonais e duplicação de regras, e o AI-Bridge-Control, uma ponte de controle para agentes de IA. Ambos são repositórios privados.',
-          architectureNote:
-            'Ferramentas de governança arquitetural e de integração com agentes, usadas para manter o código alinhado aos contratos do sistema.',
-          tags: ['TypeScript', 'Arquitetura como Código', 'Hexagonal', 'AI Tooling'],
-          linkLabel: 'Explorar github.com/vinimartins',
-          href: 'https://github.com/vinimartins',
         },
       ],
     },

@@ -9,8 +9,8 @@ test('bilingual EN and PT content stay structurally aligned with exact profile i
   assert.equal(en.orchestrator.stages.length, 4);
   assert.equal(pt.orchestrator.stages.length, 4);
   assert.equal(en.orchestrator.scenarios.length, pt.orchestrator.scenarios.length);
-  assert.equal(en.projects.items.length, 4);
-  assert.equal(pt.projects.items.length, 4);
+  assert.equal(en.projects.items.length, 2);
+  assert.equal(pt.projects.items.length, 2);
   assert.equal(en.experience.items.length, 4);
   assert.equal(pt.experience.items.length, 4);
   assert.equal(en.stack.categories.length, 4);
