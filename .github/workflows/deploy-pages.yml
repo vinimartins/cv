@@ -66,6 +66,7 @@ jobs:
       - name: Build para Pages
         env:
           PAGES_BASE: /${{ github.event.repository.name }}/
+          VITE_CONTACT_ENDPOINT: ${{ vars.CONTACT_ENDPOINT }}
         run: npm run build
 
       - name: Desativa Jekyll no artefato

@@ -11,6 +11,7 @@ export interface ContactRequest {
   topic: ContactTopic;
   message: string;
   consent: boolean;
+  website?: string;
 }
 
 export type ContactErrors = Partial<Record<'name' | 'email' | 'message' | 'consent', true>>;
