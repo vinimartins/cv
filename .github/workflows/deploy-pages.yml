@@ -38,7 +38,7 @@ jobs:
 
       - name: Build para Pages
         env:
-          PAGES_BUILD: 'true'
+          PAGES_BASE: /${{ github.event.repository.name }}/
         run: npm run build
 
       - name: Desativa Jekyll no artefato
