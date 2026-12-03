@@ -22,7 +22,9 @@ jobs:
       github.actor == 'vinimartins'
     runs-on: ubuntu-latest
     env:
-      GH_TOKEN: ${{ github.token }}
+      # Com AUTO_MERGE_TOKEN (PAT de grão fino), o merge dispara os workflows de push.
+      # Sem ele, usa o GITHUB_TOKEN e o deploy depende do cron.
+      GH_TOKEN: ${{ secrets.AUTO_MERGE_TOKEN || github.token }}
       PR_URL: ${{ github.event.pull_request.html_url }}
     steps:
       - name: Ativa auto-merge se ainda não estiver ativo
