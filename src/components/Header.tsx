@@ -72,7 +72,7 @@ export function Header({
             aria-label={theme === 'dark' ? nav.switchToLight : nav.switchToDark}
             aria-pressed={theme === 'light'}
             data-testid="theme-toggle"
-            className="inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors duration-150 hover:border-cyan-600/40 hover:text-cyan-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-200 dark:hover:border-cyan-500/40 dark:hover:text-cyan-300 shrink-0"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg sm:min-h-[38px] sm:min-w-[38px] border border-slate-200 bg-white text-slate-700 transition-colors duration-150 hover:border-cyan-600/40 hover:text-cyan-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-200 dark:hover:border-cyan-500/40 dark:hover:text-cyan-300 shrink-0"
           >
             {theme === 'dark' ? (
               <Sun className="h-4 w-4" aria-hidden="true" />
@@ -91,7 +91,7 @@ export function Header({
               onClick={() => onChangeLang('en')}
               aria-pressed={showAutoLanguage ? languagePreference === 'en' : lang === 'en'}
               data-testid="language-en"
-              className={`min-h-[36px] rounded-md px-2 font-mono text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+              className={`min-h-[44px] rounded-md px-2 font-mono text-xs font-medium sm:min-h-[36px] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
                 (showAutoLanguage ? languagePreference === 'en' : lang === 'en')
                   ? 'border border-cyan-600/25 bg-white text-cyan-700 shadow-xs dark:border-cyan-500/30 dark:bg-cyan-500/15 dark:text-cyan-300 dark:shadow-none'
                   : 'border border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
@@ -104,7 +104,7 @@ export function Header({
               onClick={() => onChangeLang('pt')}
               aria-pressed={showAutoLanguage ? languagePreference === 'pt' : lang === 'pt'}
               data-testid="language-pt"
-              className={`min-h-[36px] rounded-md px-2 font-mono text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+              className={`min-h-[44px] rounded-md px-2 font-mono text-xs font-medium sm:min-h-[36px] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
                 (showAutoLanguage ? languagePreference === 'pt' : lang === 'pt')
                   ? 'border border-cyan-600/25 bg-white text-cyan-700 shadow-xs dark:border-cyan-500/30 dark:bg-cyan-500/15 dark:text-cyan-300 dark:shadow-none'
                   : 'border border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
