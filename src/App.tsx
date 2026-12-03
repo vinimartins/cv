@@ -16,6 +16,11 @@ import { ProjectsSection } from './components/ProjectsSection';
 import { ExperienceSection } from './components/ExperienceSection';
 import { StackMatrix } from './components/StackMatrix';
 import { ContactFooter } from './components/ContactFooter';
+import {
+  detectLanguageFromBrowserLocation,
+  hasRunLanguageDetection,
+  markLanguageDetectionDone,
+} from './utils/geolocation';
 
 interface AppProps {
   initialLang?: Language;
@@ -44,6 +49,23 @@ export default function App({
   useEffect(() => {
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
   }, [lang]);
+
+  useEffect(() => {
+    // Uma única vez por navegador: se o usuário negar, nunca mais perguntamos.
+    if (hasRunLanguageDetection()) {
+      return;
+    }
+    markLanguageDetectionDone();
+    let cancelled = false;
+    detectLanguageFromBrowserLocation().then((detected) => {
+      if (!cancelled && detected) {
+        setLang(detected);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     if (!persistLanguage) {
