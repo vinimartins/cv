@@ -16,6 +16,7 @@ import { ProjectsSection } from './components/ProjectsSection';
 import { ExperienceSection } from './components/ExperienceSection';
 import { StackMatrix } from './components/StackMatrix';
 import { ContactFooter } from './components/ContactFooter';
+import { ContactPanel } from './components/ContactPanel';
 import {
   detectLanguageFromBrowserLocation,
   hasRunLanguageDetection,
@@ -180,6 +181,8 @@ export default function App({
         <ExperienceSection experience={copy.experience} lang={lang} />
         <StackMatrix stack={copy.stack} lang={lang} />
       </main>
+
+      <ContactPanel lang={lang} />
 
       <ContactFooter
         footer={copy.footer}
