@@ -118,7 +118,7 @@ export function ContactFooter({
                 <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
                   <a
                     href={`mailto:${PROFILE_LINKS.email}`}
-                    className="inline-flex items-center gap-2 font-mono text-sm font-medium text-slate-900 transition-colors hover:text-cyan-700 dark:text-slate-100 dark:hover:text-cyan-300"
+                    className="inline-flex min-h-[44px] items-center gap-2 font-mono text-sm font-medium text-slate-900 transition-colors hover:text-cyan-700 dark:text-slate-100 dark:hover:text-cyan-300"
                   >
                     <Mail className="h-4 w-4 text-cyan-600 dark:text-cyan-400" aria-hidden="true" />
                     <span>{PROFILE_LINKS.email}</span>
@@ -175,7 +175,7 @@ export function ContactFooter({
                   href={PROFILE_LINKS.linkedinUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 text-slate-600 transition-colors hover:text-cyan-700 dark:text-slate-300 dark:hover:text-cyan-300"
+                  className="inline-flex min-h-[44px] items-center gap-1 py-2 text-slate-600 transition-colors sm:min-h-0 sm:py-0 hover:text-cyan-700 dark:text-slate-300 dark:hover:text-cyan-300"
                 >
                   <span>{PROFILE_LINKS.linkedinLabel}</span>
                   <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -184,7 +184,7 @@ export function ContactFooter({
                   href={PROFILE_LINKS.githubUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 text-slate-600 transition-colors hover:text-cyan-700 dark:text-slate-300 dark:hover:text-cyan-300"
+                  className="inline-flex min-h-[44px] items-center gap-1 py-2 text-slate-600 transition-colors sm:min-h-0 sm:py-0 hover:text-cyan-700 dark:text-slate-300 dark:hover:text-cyan-300"
                 >
                   <span>{PROFILE_LINKS.githubLabel}</span>
                   <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -193,7 +193,7 @@ export function ContactFooter({
                   href={PROFILE_LINKS.aeepetUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 text-slate-600 transition-colors hover:text-cyan-700 dark:text-slate-300 dark:hover:text-cyan-300"
+                  className="inline-flex min-h-[44px] items-center gap-1 py-2 text-slate-600 transition-colors sm:min-h-0 sm:py-0 hover:text-cyan-700 dark:text-slate-300 dark:hover:text-cyan-300"
                 >
                   <span>{PROFILE_LINKS.aeepetLabel}</span>
                   <ExternalLink className="h-3 w-3" aria-hidden="true" />
