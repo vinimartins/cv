@@ -23,6 +23,9 @@ const COPY = {
     topics: { job: 'Job opportunity', project: 'Project', consulting: 'Consulting', other: 'Other' } as Record<ContactTopic, string>,
     errors: 'Please check: name, valid email, a message with at least 10 characters, and consent.',
     privacy: 'Nothing is stored on this site. The message is sent only when you press a button.',
+    sending: 'Sending…',
+    sent: 'Message sent. Thank you! I will reply soon, with a copy to your email.',
+    fallback: 'Automatic sending is unavailable right now. Your email app opened with the message ready.',
   },
   pt: {
     title: 'Vamos Conversar',
@@ -34,8 +37,15 @@ const COPY = {
     topics: { job: 'Vaga', project: 'Projeto', consulting: 'Consultoria', other: 'Outro' } as Record<ContactTopic, string>,
     errors: 'Confira: nome, e-mail válido, mensagem com pelo menos 10 caracteres e consentimento.',
     privacy: 'Nada é guardado neste site. A mensagem só é enviada quando você clica em um dos botões.',
+    sending: 'Enviando…',
+    sent: 'Mensagem enviada. Obrigado! Respondo em breve, com cópia para o seu e-mail.',
+    fallback: 'O envio automático está indisponível agora. Seu app de e-mail abriu com a mensagem pronta.',
   },
 } as const;
+
+const CONTACT_ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined;
+
+type SendState = 'idle' | 'sending' | 'sent' | 'fallback';
 
 const EMPTY: ContactRequest = { name: '', company: '', email: '', phone: '', topic: 'job', message: '', consent: false };
 
@@ -46,6 +56,7 @@ export function ContactPanel({ lang }: { lang: Language }) {
   const t = COPY[lang];
   const [form, setForm] = useState<ContactRequest>(EMPTY);
   const [submitted, setSubmitted] = useState(false);
+  const [sendState, setSendState] = useState<SendState>('idle');
   const errors = validateContactRequest(form);
   const valid = Object.keys(errors).length === 0;
 
@@ -59,10 +70,30 @@ export function ContactPanel({ lang }: { lang: Language }) {
     window.open(buildWhatsappUrl(PROFILE_LINKS.whatsappUrl, buildWhatsappText(form, lang)), '_blank', 'noopener,noreferrer');
   };
 
-  const openEmail = () => {
+  const openMailFallback = () => {
+    setSendState('fallback');
+    window.location.href = buildMailtoUrl(PROFILE_LINKS.email, form, lang);
+  };
+
+  const openEmail = async () => {
     setSubmitted(true);
     if (!valid) return;
-    window.location.href = buildMailtoUrl(PROFILE_LINKS.email, form, lang);
+    if (!CONTACT_ENDPOINT) {
+      openMailFallback();
+      return;
+    }
+    setSendState('sending');
+    try {
+      const res = await fetch(CONTACT_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...form, lang, website: '' }),
+      });
+      if (!res.ok) throw new Error(`status ${res.status}`);
+      setSendState('sent');
+    } catch {
+      openMailFallback();
+    }
   };
 
   const showError = (key: keyof typeof errors) => submitted && errors[key];
@@ -73,6 +104,7 @@ export function ContactPanel({ lang }: { lang: Language }) {
       <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{t.subtitle}</p>
 
       <form className="mt-8 grid gap-4 sm:grid-cols-2" onSubmit={openWhatsapp} noValidate>
+        <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" value={form.website ?? ''} onChange={(e) => set('website', e.target.value)} />
         <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
           {t.name} *
           <input className={inputClass} autoComplete="name" value={form.name} onChange={(e) => set('name', e.target.value)} aria-invalid={!!showError('name')} />
@@ -114,10 +146,16 @@ export function ContactPanel({ lang }: { lang: Language }) {
           <button type="submit" className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500">
             <MessageSquare className="h-4 w-4" aria-hidden="true" />{t.whatsapp}
           </button>
-          <button type="button" onClick={openEmail} className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-800 hover:border-cyan-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 dark:border-slate-700 dark:text-slate-100">
-            <Mail className="h-4 w-4" aria-hidden="true" />{t.email_btn}
+          <button type="button" onClick={() => void openEmail()} disabled={sendState === 'sending'} className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-800 hover:border-cyan-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 dark:border-slate-700 dark:text-slate-100">
+            <Mail className="h-4 w-4" aria-hidden="true" />{sendState === 'sending' ? t.sending : t.email_btn}
           </button>
         </div>
+        {sendState === 'sent' && (
+          <p role="status" className="text-sm text-emerald-700 dark:text-emerald-400 sm:col-span-2">{t.sent}</p>
+        )}
+        {sendState === 'fallback' && (
+          <p role="status" className="text-sm text-amber-700 dark:text-amber-400 sm:col-span-2">{t.fallback}</p>
+        )}
         <p className="text-xs text-slate-500 dark:text-slate-400 sm:col-span-2">{t.privacy}</p>
       </form>
     </section>

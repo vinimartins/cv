@@ -1,0 +1,11 @@
+name = "portfolio-contact"
+main = "handler.mjs"
+compatibility_date = "2026-01-01"
+
+# Configuração pública. Segredos ficam fora deste arquivo:
+#   npx wrangler secret put RESEND_API_KEY
+#   npx wrangler secret put CONTACT_TO      (ex.: seu e-mail de destino)
+#   npx wrangler secret put CONTACT_FROM    (remetente verificado no provedor)
+
+[vars]
+ALLOWED_ORIGIN = "https://vinimartins.github.io"
