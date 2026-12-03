@@ -1,17 +1,20 @@
 name: Deploy Pages
 
-# Publica o site no GitHub Pages a cada push na main e todo dia, logo depois
-# da sincronização de métricas (o bot usa GITHUB_TOKEN e não dispara push).
+# Publica o site no GitHub Pages quando a main recebe um commit novo.
+# Merges feitos pelo auto-merge usam GITHUB_TOKEN, e o GitHub não dispara
+# workflows de push nesse caso. Por isso o cron checa a main a cada 15 minutos
+# e publica só se o commit publicado for diferente do atual.
 
 on:
   push:
     branches: [main]
   schedule:
-    - cron: '30 6 * * *'
+    - cron: '*/15 * * * *'
   workflow_dispatch:
 
 permissions:
   contents: read
+  deployments: read
   pages: write
   id-token: write
 
@@ -20,7 +23,31 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      changed: ${{ steps.compare.outputs.changed }}
+    steps:
+      - name: Compara o commit da main com o último deploy
+        id: compare
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          main_sha=$(gh api "repos/$REPO/git/ref/heads/main" --jq '.object.sha')
+          deployed_sha=$(gh api "repos/$REPO/deployments?environment=github-pages&per_page=20" \
+            --jq '[.[] | .sha] | first // ""')
+          echo "main=$main_sha deployed=$deployed_sha"
+          if [ "$main_sha" = "$deployed_sha" ] && [ "${{ github.event_name }}" != "workflow_dispatch" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
+    needs: check
+    if: needs.check.outputs.changed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
