@@ -6,6 +6,9 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // GitHub Pages serves the site under /vinimanara-cv/. The deploy workflow sets
+    // PAGES_BUILD=true; local dev and other hosts keep the root base.
+    base: process.env.PAGES_BUILD === 'true' ? '/vinimanara-cv/' : '/',
     plugins: [
       react(),
       tailwindcss(),
