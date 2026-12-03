@@ -1,4 +1,5 @@
 import { Language, PortfolioCopy } from '../types/portfolio';
+import aeepetMetrics from './aeepetMetrics.generated.json';
 
 export const PROFILE_LINKS = {
   email: 'vinimanara@hotmail.com',
@@ -406,7 +407,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioCopy> = {
           summary:
             'Platform for pet training, pet hotel, online courses and family management, live at aeepet.com.br. Covers scheduling, bookings, PIX and card payments (Mercado Pago) and online courses.',
           architectureNote:
-            'pnpm/Turborepo monorepo with hexagonal architecture: a pure domain, with boundaries enforced by dependency-cruiser in lint. The Hono API Gateway runs on Cloudflare Workers (17 workers in total), and the database is Supabase/PostgreSQL with 379 versioned migrations, RLS and LGPD controls.',
+            `Version ${aeepetMetrics.version}. pnpm/Turborepo monorepo with hexagonal architecture: a pure domain, with boundaries enforced by dependency-cruiser in lint. The Hono API Gateway runs on Cloudflare Workers (${aeepetMetrics.workers} workers in total), and the database is Supabase/PostgreSQL with ${aeepetMetrics.migrations} versioned migrations, RLS and LGPD controls.`,
           tags: [
             'React 19',
             'TypeScript',
@@ -1008,7 +1009,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioCopy> = {
           summary:
             'Plataforma de adestramento, hotel pet, cursos e gestão familiar em produção em aeepet.com.br. Inclui agendamento, reservas, pagamentos via PIX e cartão (Mercado Pago) e cursos online.',
           architectureNote:
-            'Monorepo pnpm/Turborepo com arquitetura hexagonal: o domínio é puro e as fronteiras são verificadas por dependency-cruiser no lint. A API Gateway em Hono roda em Cloudflare Workers, com 17 workers no total, e o banco é Supabase/PostgreSQL com 379 migrações versionadas, RLS e LGPD.',
+            `Versão ${aeepetMetrics.version}. Monorepo pnpm/Turborepo com arquitetura hexagonal: o domínio é puro e as fronteiras são verificadas por dependency-cruiser no lint. A API Gateway em Hono roda em Cloudflare Workers, com ${aeepetMetrics.workers} workers no total, e o banco é Supabase/PostgreSQL com ${aeepetMetrics.migrations} migrações versionadas, RLS e LGPD.`,
           tags: [
             'React 19',
             'TypeScript',
