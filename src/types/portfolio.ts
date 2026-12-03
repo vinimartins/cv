@@ -98,6 +98,8 @@ export interface PortfolioCopy {
     resumeEnglish: string;
     resumePortuguese: string;
     githubLabel: string;
+    aeepetLabel: string;
+    hexatriageLabel: string;
     linkedinLabel: string;
     visualCaptionTitle: string;
     visualCaptionSubtitle: string;
