@@ -400,21 +400,24 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioCopy> = {
       items: [
         {
           id: 'aeepet',
-          title: 'AEEPET Platform',
+          title: 'AEEPET — Production Platform',
           role: 'Founder & Full-Stack Engineer',
           period: 'Sep 2023 – Present',
           summary:
-            'End-to-end pet boarding, scheduling, and behavioral dog training platform. Built with hexagonal architecture, edge REST APIs on Cloudflare Workers, and strict Row-Level Security (RLS) on Supabase/PostgreSQL.',
+            'Platform for pet training, pet hotel, online courses and family management, live at aeepet.com.br. Covers scheduling, bookings, PIX and card payments (Mercado Pago) and online courses.',
           architectureNote:
-            'Monorepo structured around Ports & Adapters with Hono edge endpoints, React Query client caching, and Vitest CI validation.',
+            'pnpm/Turborepo monorepo with hexagonal architecture: a pure domain, with boundaries enforced by dependency-cruiser in lint. The Hono API Gateway runs on Cloudflare Workers (17 workers in total), and the database is Supabase/PostgreSQL with 379 versioned migrations, RLS and LGPD controls.',
           tags: [
-            'React',
+            'React 19',
             'TypeScript',
             'Hono',
             'Cloudflare Workers',
             'Supabase',
             'PostgreSQL RLS',
+            'Mercado Pago',
+            'Turborepo',
             'Vitest',
+            'Playwright',
           ],
           linkLabel: 'Visit aeepet.com.br',
           href: 'https://aeepet.com.br',
@@ -999,21 +1002,24 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioCopy> = {
       items: [
         {
           id: 'aeepet',
-          title: 'Plataforma AEEPET',
+          title: 'AEEPET — Plataforma em Produção',
           role: 'Fundador & Engenheiro Full-Stack',
           period: 'Set 2023 – Atual',
           summary:
-            'Plataforma ponta a ponta de hospedagem pet, agendamento e adestramento comportamental. Construída com arquitetura hexagonal, APIs REST na edge em Cloudflare Workers e Row-Level Security (RLS) estrita no Supabase/PostgreSQL.',
+            'Plataforma de adestramento, hotel pet, cursos e gestão familiar em produção em aeepet.com.br. Inclui agendamento, reservas, pagamentos via PIX e cartão (Mercado Pago) e cursos online.',
           architectureNote:
-            'Monorepo estruturado em Ports & Adapters com endpoints Hono na edge, cache com React Query e validação contínua com Vitest.',
+            'Monorepo pnpm/Turborepo com arquitetura hexagonal: o domínio é puro e as fronteiras são verificadas por dependency-cruiser no lint. A API Gateway em Hono roda em Cloudflare Workers, com 17 workers no total, e o banco é Supabase/PostgreSQL com 379 migrações versionadas, RLS e LGPD.',
           tags: [
-            'React',
+            'React 19',
             'TypeScript',
             'Hono',
             'Cloudflare Workers',
             'Supabase',
             'PostgreSQL RLS',
+            'Mercado Pago',
+            'Turborepo',
             'Vitest',
+            'Playwright',
           ],
           linkLabel: 'Acessar aeepet.com.br',
           href: 'https://aeepet.com.br',
