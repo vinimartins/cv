@@ -63,6 +63,23 @@ export function corsHeaders(origin, allowedOrigin) {
   };
 }
 
+
+export const RATE_LIMIT = { max: 5, windowSeconds: 600 };
+
+/** Incrementa o contador do IP e devolve a contagem atual (por datacenter, via Cache API). */
+export async function bumpRateCounter(cache, ip, windowSeconds = RATE_LIMIT.windowSeconds) {
+  const key = new Request(`https://rate-limit.local/contact/${encodeURIComponent(ip)}`);
+  const hit = await cache.match(key);
+  const current = hit ? Number(await hit.text()) : 0;
+  const next = current + 1;
+  await cache.put(key, new Response(String(next), { headers: { 'Cache-Control': `max-age=${windowSeconds}` } }));
+  return next;
+}
+
+export function isRateLimited(count, max = RATE_LIMIT.max) {
+  return count > max;
+}
+
 export default {
   async fetch(request, env) {
     const allowedOrigin = env.ALLOWED_ORIGIN || 'https://vinimartins.github.io';
@@ -72,6 +89,12 @@ export default {
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
     if (request.method !== 'POST') return new Response('{"error":"method"}', { status: 405, headers });
     if (origin !== allowedOrigin) return new Response('{"error":"origin"}', { status: 403, headers });
+
+    const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+    const count = await bumpRateCounter(caches.default, ip);
+    if (isRateLimited(count)) {
+      return new Response('{"error":"rate_limited"}', { status: 429, headers: { ...headers, 'Retry-After': '600' } });
+    }
 
     let data;
     try {
