@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { PORTFOLIO_CONTENT, PROFILE_LINKS } from './data/portfolioContent';
 import { Language, LanguagePreference } from './types/portfolio';
@@ -11,12 +11,15 @@ import {
 } from './utils/theme';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
-import { SmithOrchestrator } from './components/SmithOrchestrator';
-import { ProjectsSection } from './components/ProjectsSection';
-import { ExperienceSection } from './components/ExperienceSection';
-import { StackMatrix } from './components/StackMatrix';
-import { ContactFooter } from './components/ContactFooter';
-import { ContactPanel } from './components/ContactPanel';
+import { SectionSkeleton } from './components/SectionSkeleton';
+
+// Seções abaixo da dobra são carregadas sob demanda, para a primeira tela ficar leve.
+const SmithOrchestrator = lazy(() => import('./components/SmithOrchestrator').then((m) => ({ default: m.SmithOrchestrator })));
+const ProjectsSection = lazy(() => import('./components/ProjectsSection').then((m) => ({ default: m.ProjectsSection })));
+const ExperienceSection = lazy(() => import('./components/ExperienceSection').then((m) => ({ default: m.ExperienceSection })));
+const StackMatrix = lazy(() => import('./components/StackMatrix').then((m) => ({ default: m.StackMatrix })));
+const ContactPanel = lazy(() => import('./components/ContactPanel').then((m) => ({ default: m.ContactPanel })));
+const ContactFooter = lazy(() => import('./components/ContactFooter').then((m) => ({ default: m.ContactFooter })));
 import {
   detectLanguageFromBrowserLocation,
   hasRunLanguageDetection,
@@ -176,14 +179,19 @@ export default function App({
           theme={theme}
           onDownloadResume={handleResumeDownloaded}
         />
-        <SmithOrchestrator orchestrator={copy.orchestrator} />
-        <ProjectsSection projects={copy.projects} lang={lang} />
-        <ExperienceSection experience={copy.experience} lang={lang} />
-        <StackMatrix stack={copy.stack} lang={lang} />
+        <Suspense fallback={<SectionSkeleton label={(lang === 'pt' ? 'Carregando seção' : 'Loading section')} />}>
+          <SmithOrchestrator orchestrator={copy.orchestrator} />
+          <ProjectsSection projects={copy.projects} lang={lang} />
+          <ExperienceSection experience={copy.experience} lang={lang} />
+          <StackMatrix stack={copy.stack} lang={lang} />
+        </Suspense>
       </main>
 
-      <ContactPanel lang={lang} />
+      <Suspense fallback={<SectionSkeleton label={(lang === 'pt' ? 'Carregando seção' : 'Loading section')} />}>
+        <ContactPanel lang={lang} />
+      </Suspense>
 
+      <Suspense fallback={null}>
       <ContactFooter
         footer={copy.footer}
         lang={lang}
@@ -191,6 +199,7 @@ export default function App({
         emailCopied={emailCopied}
         onDownloadResume={handleResumeDownloaded}
       />
+      </Suspense>
 
       {/* Accessible Toast Notification */}
       {toastMessage && (

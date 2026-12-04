@@ -1,7 +1,6 @@
 import { Check, Copy, Download, ExternalLink, Mail, MessageSquare } from 'lucide-react';
 import { Language, PortfolioCopy } from '../types/portfolio';
 import { PROFILE_LINKS } from '../data/portfolioContent';
-import { triggerResumeDownload } from '../utils/pdfGenerator';
 
 interface ContactFooterProps {
   footer: PortfolioCopy['footer'];
@@ -19,7 +18,7 @@ export function ContactFooter({
   onDownloadResume,
 }: ContactFooterProps) {
   const handleDownload = (targetLang: Language) => {
-    triggerResumeDownload(targetLang);
+    void import('../utils/pdfGenerator').then((m) => m.triggerResumeDownload(targetLang));
     onDownloadResume?.(targetLang);
   };
 

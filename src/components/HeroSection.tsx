@@ -2,10 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowDownRight, ChevronDown, Download, ExternalLink } from 'lucide-react';
 import { Language, PortfolioCopy } from '../types/portfolio';
 import { PROFILE_LINKS } from '../data/portfolioContent';
-import { triggerResumeDownload } from '../utils/pdfGenerator';
 import { ThemeMode } from '../utils/theme';
 import { PointerReactiveBackground } from './PointerReactiveBackground';
-import profilePhoto from '../assets/images/vinicius-manara-profile.jpg?url';
+import profilePhoto from '../assets/images/vinicius-manara-profile-480.webp?url';
 
 interface HeroSectionProps {
   hero: PortfolioCopy['hero'];
@@ -155,7 +154,8 @@ export function HeroSection({ hero, lang, theme, onDownloadResume }: HeroSection
 
   const handleResumeSelect = (targetLang: Language) => {
     setResumeMenuOpen(false);
-    triggerResumeDownload(targetLang);
+    // PDF gerado só ao clicar (código carregado sob demanda).
+    void import('../utils/pdfGenerator').then((m) => m.triggerResumeDownload(targetLang));
     onDownloadResume?.(targetLang);
   };
 
