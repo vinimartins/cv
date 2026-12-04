@@ -24,7 +24,8 @@ const COPY = {
     errors: 'Please check: name, valid email, a message with at least 10 characters, and consent.',
     privacy: 'Nothing is stored on this site. The message is sent only when you press a button.',
     sending: 'Sending…',
-    sent: 'Message sent. Thank you! I will reply soon, with a copy to your email.',
+    sent: 'Message sent. Thank you! I will reply soon.',
+    sentWhatsapp: 'WhatsApp opened, and your message was also sent to my email. Thank you!',
     fallback: 'Automatic sending is unavailable right now. Your email app opened with the message ready.',
   },
   pt: {
@@ -38,14 +39,15 @@ const COPY = {
     errors: 'Confira: nome, e-mail válido, mensagem com pelo menos 10 caracteres e consentimento.',
     privacy: 'Nada é guardado neste site. A mensagem só é enviada quando você clica em um dos botões.',
     sending: 'Enviando…',
-    sent: 'Mensagem enviada. Obrigado! Respondo em breve, com cópia para o seu e-mail.',
+    sent: 'Mensagem enviada. Obrigado! Respondo em breve.',
+    sentWhatsapp: 'O WhatsApp abriu, e sua mensagem também foi enviada para meu e-mail. Obrigado!',
     fallback: 'O envio automático está indisponível agora. Seu app de e-mail abriu com a mensagem pronta.',
   },
 } as const;
 
 const CONTACT_ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined;
 
-type SendState = 'idle' | 'sending' | 'sent' | 'fallback';
+type SendState = 'idle' | 'sending' | 'sent' | 'whatsapp' | 'fallback';
 
 const EMPTY: ContactRequest = { name: '', company: '', email: '', phone: '', topic: 'job', message: '', consent: false };
 
@@ -63,11 +65,35 @@ export function ContactPanel({ lang }: { lang: Language }) {
   const set = <K extends keyof ContactRequest>(key: K, value: ContactRequest[K]) =>
     setForm((prev) => ({ ...prev, [key]: value }));
 
-  const openWhatsapp = (e: FormEvent) => {
+  // Envia o contato pelo endpoint (e-mail para o dono). Não lança erro: devolve sucesso.
+  const sendToEndpoint = async (): Promise<boolean> => {
+    if (!CONTACT_ENDPOINT) return false;
+    try {
+      const res = await fetch(CONTACT_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...form, lang, website: '' }),
+      });
+      return res.ok;
+    } catch {
+      return false;
+    }
+  };
+
+  // Qualquer botão deve gerar o e-mail para o dono, para não perder o lead.
+  // O WhatsApp abre primeiro (ainda dentro do clique, para não ser bloqueado).
+  const openWhatsapp = async (e: FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
     if (!valid) return;
+    setSendState('sending');
     window.open(buildWhatsappUrl(PROFILE_LINKS.whatsappUrl, buildWhatsappText(form, lang)), '_blank', 'noopener,noreferrer');
+    const ok = await sendToEndpoint();
+    setSendState(ok ? 'whatsapp' : 'fallback');
+    if (!ok) {
+      // Sem endpoint ou com falha: garante o e-mail pelo app do visitante.
+      window.location.href = buildMailtoUrl(PROFILE_LINKS.email, form, lang);
+    }
   };
 
   const openMailFallback = () => {
@@ -78,20 +104,11 @@ export function ContactPanel({ lang }: { lang: Language }) {
   const openEmail = async () => {
     setSubmitted(true);
     if (!valid) return;
-    if (!CONTACT_ENDPOINT) {
-      openMailFallback();
-      return;
-    }
     setSendState('sending');
-    try {
-      const res = await fetch(CONTACT_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, lang, website: '' }),
-      });
-      if (!res.ok) throw new Error(`status ${res.status}`);
+    const ok = await sendToEndpoint();
+    if (ok) {
       setSendState('sent');
-    } catch {
+    } else {
       openMailFallback();
     }
   };
@@ -152,6 +169,9 @@ export function ContactPanel({ lang }: { lang: Language }) {
         </div>
         {sendState === 'sent' && (
           <p role="status" className="text-sm text-emerald-700 dark:text-emerald-400 sm:col-span-2">{t.sent}</p>
+        )}
+        {sendState === 'whatsapp' && (
+          <p role="status" className="text-sm text-emerald-700 dark:text-emerald-400 sm:col-span-2">{t.sentWhatsapp}</p>
         )}
         {sendState === 'fallback' && (
           <p role="status" className="text-sm text-amber-700 dark:text-amber-400 sm:col-span-2">{t.fallback}</p>
