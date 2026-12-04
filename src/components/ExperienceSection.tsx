@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { Language, PortfolioCopy } from '../types/portfolio';
+import { GlossaryText } from './GlossaryText';
 
 interface ExperienceSectionProps {
   experience: PortfolioCopy['experience'];
@@ -95,7 +96,7 @@ export function ExperienceSection({ experience, lang }: ExperienceSectionProps) 
                   </div>
 
                   <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                    {item.summary}
+                    <GlossaryText text={item.summary} lang={lang} />
                   </p>
 
                   {isExpanded && (
@@ -106,7 +107,7 @@ export function ExperienceSection({ experience, lang }: ExperienceSectionProps) 
                             aria-hidden="true"
                             className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-600 dark:bg-cyan-400"
                           />
-                          <span>{highlight}</span>
+                          <span><GlossaryText text={highlight} lang={lang} /></span>
                         </li>
                       ))}
                     </ul>
