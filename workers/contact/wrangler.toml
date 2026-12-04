@@ -2,10 +2,13 @@ name = "portfolio-contact"
 main = "handler.mjs"
 compatibility_date = "2026-01-01"
 
-# Configuração pública. Segredos ficam fora deste arquivo:
-#   npx wrangler secret put RESEND_API_KEY
-#   npx wrangler secret put CONTACT_TO      (ex.: seu e-mail de destino)
-#   npx wrangler secret put CONTACT_FROM    (remetente verificado no provedor)
+# Remetente em domínio habilitado no Email Service (notify.aeepet.com.br).
+# O destino (CONTACT_TO) precisa estar verificado no Email Routing ao usar o plano gratuito.
+
+[[send_email]]
+name = "EMAIL"
 
 [vars]
 ALLOWED_ORIGIN = "https://vinimartins.github.io"
+CONTACT_FROM = "contato@notify.aeepet.com.br"
+CONTACT_TO = "vinimanara@hotmail.com"
