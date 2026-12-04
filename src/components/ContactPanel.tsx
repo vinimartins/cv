@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { MessageSquare, Mail } from 'lucide-react';
+import { CheckCircle2, MessageSquare, Mail } from 'lucide-react';
 import { Language } from '../types/portfolio';
 import { PROFILE_LINKS } from '../data/portfolioContent';
 import {
@@ -168,10 +168,10 @@ export function ContactPanel({ lang }: { lang: Language }) {
           </button>
         </div>
         {sendState === 'sent' && (
-          <p role="status" className="text-sm text-emerald-700 dark:text-emerald-400 sm:col-span-2">{t.sent}</p>
+          <p role="status" className="flex items-center gap-2 text-sm font-medium text-emerald-700 dark:text-emerald-400 sm:col-span-2"><CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />{t.sent}</p>
         )}
         {sendState === 'whatsapp' && (
-          <p role="status" className="text-sm text-emerald-700 dark:text-emerald-400 sm:col-span-2">{t.sentWhatsapp}</p>
+          <p role="status" className="flex items-center gap-2 text-sm font-medium text-emerald-700 dark:text-emerald-400 sm:col-span-2"><CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />{t.sentWhatsapp}</p>
         )}
         {sendState === 'fallback' && (
           <p role="status" className="text-sm text-amber-700 dark:text-amber-400 sm:col-span-2">{t.fallback}</p>
