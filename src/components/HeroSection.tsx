@@ -5,6 +5,7 @@ import { PROFILE_LINKS } from '../data/portfolioContent';
 import { ThemeMode } from '../utils/theme';
 import { PointerReactiveBackground } from './PointerReactiveBackground';
 import profilePhoto from '../assets/images/vinicius-manara-profile-480.webp?url';
+import { GlossaryText } from './GlossaryText';
 
 interface HeroSectionProps {
   hero: PortfolioCopy['hero'];
@@ -208,7 +209,7 @@ export function HeroSection({ hero, lang, theme, onDownloadResume }: HeroSection
             </h1>
 
             <p className="mt-6 max-w-2xl text-base leading-[1.65] tracking-[0.005em] text-slate-600 dark:text-slate-300 sm:text-lg">
-              {hero.subheadline}
+              <GlossaryText text={hero.subheadline} lang={lang} />
             </p>
 
             {/* Primary & Secondary Actions */}

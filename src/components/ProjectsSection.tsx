@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import { Language, PortfolioCopy } from '../types/portfolio';
+import { GlossaryText } from './GlossaryText';
 
 interface ProjectsSectionProps {
   projects: PortfolioCopy['projects'];
@@ -47,11 +48,11 @@ export function ProjectsSection({ projects, lang }: ProjectsSectionProps) {
                   </h3>
 
                   <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                    {project.summary}
+                    <GlossaryText text={project.summary} lang={lang} />
                   </p>
 
                   <p className="mt-3 border-t border-slate-200 pt-3 text-xs leading-relaxed text-slate-500 dark:border-slate-800/80 dark:text-slate-400">
-                    {project.architectureNote}
+                    <GlossaryText text={project.architectureNote} lang={lang} />
                   </p>
                 </div>
 
