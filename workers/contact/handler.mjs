@@ -1,5 +1,5 @@
 // Worker que recebe o formulário do portfólio e envia o e-mail.
-// Não guarda dados: só repassa ao provedor de e-mail (Resend, via API HTTP).
+// Não guarda dados: envia pelo binding send_email do Cloudflare Email Service.
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const TOPICS = ['job', 'project', 'consulting', 'other'];
@@ -63,6 +63,23 @@ export function corsHeaders(origin, allowedOrigin) {
   };
 }
 
+
+export const RATE_LIMIT = { max: 5, windowSeconds: 600 };
+
+/** Incrementa o contador do IP e devolve a contagem atual (por datacenter, via Cache API). */
+export async function bumpRateCounter(cache, ip, windowSeconds = RATE_LIMIT.windowSeconds) {
+  const key = new Request(`https://rate-limit.local/contact/${encodeURIComponent(ip)}`);
+  const hit = await cache.match(key);
+  const current = hit ? Number(await hit.text()) : 0;
+  const next = current + 1;
+  await cache.put(key, new Response(String(next), { headers: { 'Cache-Control': `max-age=${windowSeconds}` } }));
+  return next;
+}
+
+export function isRateLimited(count, max = RATE_LIMIT.max) {
+  return count > max;
+}
+
 export default {
   async fetch(request, env) {
     const allowedOrigin = env.ALLOWED_ORIGIN || 'https://vinimartins.github.io';
@@ -72,6 +89,12 @@ export default {
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
     if (request.method !== 'POST') return new Response('{"error":"method"}', { status: 405, headers });
     if (origin !== allowedOrigin) return new Response('{"error":"origin"}', { status: 403, headers });
+
+    const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+    const count = await bumpRateCounter(caches.default, ip);
+    if (isRateLimited(count)) {
+      return new Response('{"error":"rate_limited"}', { status: 429, headers: { ...headers, 'Retry-After': '600' } });
+    }
 
     let data;
     try {
@@ -84,28 +107,31 @@ export default {
 
     const lang = data.lang === 'en' ? 'en' : 'pt';
     const mail = buildEmail(data, lang);
-    const to = env.CONTACT_TO;
-    const from = env.CONTACT_FROM;
-    if (!env.RESEND_API_KEY || !to || !from) {
-      return new Response('{"error":"config"}', { status: 500, headers });
-    }
+    const replyTo = data.email.trim();
 
-    const res = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        from,
-        to: [to],
-        cc: [data.email.trim()],
-        reply_to: data.email.trim(),
-        subject: mail.subject,
-        text: mail.text,
-        html: mail.html,
-      }),
-    });
-    if (!res.ok) {
-      // Não registra conteúdo do formulário; só o status do provedor.
-      console.error('provider_error', res.status);
+    const base = {
+      to: env.CONTACT_TO,
+      from: { email: env.CONTACT_FROM, name: 'Portfólio Vinícius' },
+      replyTo,
+      subject: mail.subject,
+      text: mail.text,
+      html: mail.html,
+    };
+    try {
+      // Tenta com cópia ao contratante. No plano gratuito do Cloudflare, só
+      // destinatários verificados são aceitos; nesse caso reenvia só ao dono.
+      let result;
+      try {
+        result = await env.EMAIL.send({ ...base, cc: replyTo });
+      } catch (e) {
+        if (e?.code !== 'E_RECIPIENT_PLAN_RESTRICTED') throw e;
+        console.warn('cc_skipped_plan_restricted');
+        result = await env.EMAIL.send(base);
+      }
+      if (!result?.messageId) return new Response('{"error":"provider"}', { status: 502, headers });
+    } catch (e) {
+      // Não registra conteúdo do formulário; só o código de erro.
+      console.error('send_error', e?.code || e?.name || 'unknown');
       return new Response('{"error":"provider"}', { status: 502, headers });
     }
     return new Response('{"ok":true}', { status: 200, headers });
