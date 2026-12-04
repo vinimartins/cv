@@ -12,6 +12,7 @@ import {
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { SectionSkeleton } from './components/SectionSkeleton';
+import { ChunkErrorBoundary } from './components/ChunkErrorBoundary';
 
 // Seções abaixo da dobra são carregadas sob demanda, para a primeira tela ficar leve.
 const SmithOrchestrator = lazy(() => import('./components/SmithOrchestrator').then((m) => ({ default: m.SmithOrchestrator })));
@@ -179,18 +180,23 @@ export default function App({
           theme={theme}
           onDownloadResume={handleResumeDownloaded}
         />
+        <ChunkErrorBoundary lang={lang}>
         <Suspense fallback={<SectionSkeleton label={(lang === 'pt' ? 'Carregando seção' : 'Loading section')} />}>
           <SmithOrchestrator orchestrator={copy.orchestrator} />
           <ProjectsSection projects={copy.projects} lang={lang} />
           <ExperienceSection experience={copy.experience} lang={lang} />
           <StackMatrix stack={copy.stack} lang={lang} />
         </Suspense>
+        </ChunkErrorBoundary>
       </main>
 
+      <ChunkErrorBoundary lang={lang}>
       <Suspense fallback={<SectionSkeleton label={(lang === 'pt' ? 'Carregando seção' : 'Loading section')} />}>
         <ContactPanel lang={lang} />
       </Suspense>
+      </ChunkErrorBoundary>
 
+      <ChunkErrorBoundary lang={lang}>
       <Suspense fallback={null}>
       <ContactFooter
         footer={copy.footer}
@@ -200,6 +206,7 @@ export default function App({
         onDownloadResume={handleResumeDownloaded}
       />
       </Suspense>
+      </ChunkErrorBoundary>
 
       {/* Accessible Toast Notification */}
       {toastMessage && (
