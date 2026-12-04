@@ -29,7 +29,7 @@ export function Header({
     { href: '#projects', label: nav.projects },
     { href: '#experience', label: nav.experience },
     { href: '#stack', label: nav.stack },
-    { href: '#contact', label: nav.contact },
+    { href: '#contact-panel', label: nav.contact },
   ];
 
   const handleNavClick = () => {
@@ -131,7 +131,7 @@ export function Header({
           </div>
 
           <a
-            href="#contact"
+            href="#contact-panel"
             className="hidden min-h-[40px] items-center justify-center rounded-lg bg-cyan-600 px-4 py-2 text-xs font-semibold text-white transition-colors duration-150 hover:bg-cyan-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 dark:bg-cyan-500 dark:text-slate-950 dark:hover:bg-cyan-400 dark:focus-visible:ring-cyan-300 whitespace-nowrap shrink-0 sm:inline-flex"
           >
             {nav.cta}
@@ -167,7 +167,7 @@ export function Header({
               </a>
             ))}
             <a
-              href="#contact"
+              href="#contact-panel"
               onClick={handleNavClick}
               className="mt-1 flex min-h-[44px] items-center justify-center rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-cyan-700 dark:bg-cyan-500 dark:text-slate-950 dark:hover:bg-cyan-400"
             >
