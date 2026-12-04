@@ -15,7 +15,7 @@ import { SectionSkeleton } from './components/SectionSkeleton';
 import { ChunkErrorBoundary } from './components/ChunkErrorBoundary';
 
 // Seções abaixo da dobra são carregadas sob demanda, para a primeira tela ficar leve.
-const SmithOrchestrator = lazy(() => import('./components/SmithOrchestrator').then((m) => ({ default: m.SmithOrchestrator })));
+const HowIHelpSection = lazy(() => import('./components/HowIHelpSection').then((m) => ({ default: m.HowIHelpSection })));
 const ProjectsSection = lazy(() => import('./components/ProjectsSection').then((m) => ({ default: m.ProjectsSection })));
 const ExperienceSection = lazy(() => import('./components/ExperienceSection').then((m) => ({ default: m.ExperienceSection })));
 const StackMatrix = lazy(() => import('./components/StackMatrix').then((m) => ({ default: m.StackMatrix })));
@@ -182,7 +182,7 @@ export default function App({
         />
         <ChunkErrorBoundary lang={lang}>
         <Suspense fallback={<SectionSkeleton label={(lang === 'pt' ? 'Carregando seção' : 'Loading section')} />}>
-          <SmithOrchestrator orchestrator={copy.orchestrator} />
+          <HowIHelpSection lang={lang} />
           <ProjectsSection projects={copy.projects} lang={lang} />
           <ExperienceSection experience={copy.experience} lang={lang} />
           <StackMatrix stack={copy.stack} lang={lang} />
