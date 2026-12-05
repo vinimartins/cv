@@ -23,3 +23,21 @@ export function isInBrazil(latitude: number, longitude: number): boolean {
 export function languageFromCoordinates(latitude: number, longitude: number): Language {
   return isInBrazil(latitude, longitude) ? 'pt' : 'en';
 }
+
+// Fusos horários do Brasil (inclui Fernando de Noronha e Acre).
+const BRAZIL_TIMEZONES = new Set([
+  'America/Sao_Paulo', 'America/Fortaleza', 'America/Recife', 'America/Bahia', 'America/Belem',
+  'America/Manaus', 'America/Cuiaba', 'America/Porto_Velho', 'America/Rio_Branco', 'America/Boa_Vista',
+  'America/Noronha', 'America/Araguaina', 'America/Maceio', 'America/Santarem', 'America/Campo_Grande',
+  'America/Eirunepe',
+]);
+
+/**
+ * Idioma sugerido sem pedir permissão: fuso horário do Brasil ou idioma pt do navegador.
+ * Retorna null quando não há sinal (o site então usa inglês).
+ */
+export function languageFromBrowserHints(languages: readonly string[], timeZone?: string): Language | null {
+  if (timeZone && BRAZIL_TIMEZONES.has(timeZone)) return 'pt';
+  if (languages.some((l) => /^pt(-|$)/i.test(l))) return 'pt';
+  return null;
+}

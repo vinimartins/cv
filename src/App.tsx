@@ -26,6 +26,7 @@ import {
   hasRunLanguageDetection,
   markLanguageDetectionDone,
 } from './utils/geolocation';
+import { languageFromBrowserHints } from './utils/locale';
 
 interface AppProps {
   initialLang?: Language;
@@ -33,10 +34,12 @@ interface AppProps {
 }
 
 export default function App({
-  initialLang = 'en',
+  initialLang,
   persistLanguage = false,
 }: AppProps) {
-  const [lang, setLang] = useState<Language>(initialLang);
+  const [lang, setLang] = useState<Language>(
+    () => initialLang ?? languageFromBrowserHints(navigator.languages ?? [navigator.language], Intl.DateTimeFormat().resolvedOptions().timeZone) ?? 'en',
+  );
   const [languagePreference, setLanguagePreference] =
     useState<LanguagePreference>('auto');
   const [theme, setTheme] = useState<ThemeMode>(() => {
