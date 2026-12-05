@@ -245,7 +245,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioCopy> = {
           id: 'uninove-ai',
           degree: 'Artificial Intelligence and Machine Learning',
           institution: 'UNINOVE',
-          period: 'Nov 2026 – Nov 2027',
+          period: 'Nov 2026 – Nov 2027 · in progress',
           focus: 'Skills: Artificial Intelligence, Computer Vision & Machine Learning',
         },
         {
@@ -504,7 +504,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioCopy> = {
           id: 'uninove-ai',
           degree: 'Inteligência Artificial e Aprendizagem de Máquina',
           institution: 'UNINOVE',
-          period: 'nov. de 2026 – nov. de 2027',
+          period: 'nov. de 2026 – nov. de 2027 · em andamento',
           focus: 'Competências: Inteligência Artificial, Visão Computacional e Aprendizagem de Máquina',
         },
         {
