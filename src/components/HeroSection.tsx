@@ -48,7 +48,7 @@ function ArchitectureDiagram({ lang }: { lang: Language }) {
         preserveAspectRatio="xMidYMid meet"
         aria-hidden="true"
         data-testid="architecture-diagram"
-        className="absolute inset-0 h-full w-full"
+        className="absolute inset-0 hidden h-full w-full sm:block"
       >
         <defs>
           <pattern id="architecture-grid" width="32" height="32" patternUnits="userSpaceOnUse">

@@ -109,7 +109,7 @@ export function getResumeLines(lang: Language): PdfLine[] {
       },
       { text: 'COMPETENCIAS TECNICAS', size: 11, bold: true, spacingAfter: 4 },
       {
-        text: 'IA & Agentes: Claude (Anthropic), OpenAI/Codex, OpenCode, Roteamento Multi-LLM, Human-in-the-Loop',
+        text: 'IA & Agentes: Claude (Anthropic), OpenAI/Codex, OpenCode, Roteamento Multi-LLM, aprovação humana',
         size: 9,
         spacingAfter: 2,
       },

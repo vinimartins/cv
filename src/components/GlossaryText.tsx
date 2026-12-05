@@ -12,7 +12,7 @@ export function GlossaryText({ text, lang, className }: { text: string; lang: La
           <span
             key={i}
             tabIndex={0}
-            className="group relative cursor-help rounded-sm underline decoration-dotted decoration-cyan-500/70 underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+            className="group relative cursor-help rounded-sm underline decoration-dotted decoration-cyan-500/40 underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
           >
             {segment.text}
             <span
