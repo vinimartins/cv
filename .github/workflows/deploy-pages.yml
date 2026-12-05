@@ -67,6 +67,7 @@ jobs:
         env:
           PAGES_BASE: /${{ github.event.repository.name }}/
           VITE_CONTACT_ENDPOINT: ${{ vars.CONTACT_ENDPOINT }}
+          VITE_TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
         run: npm run build
 
       - name: Desativa Jekyll no artefato
@@ -88,3 +89,11 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v4
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Verificação pós-deploy
+        if: success()
+        run: node scripts/smoke-test.mjs ${{ steps.deployment.outputs.page_url }}

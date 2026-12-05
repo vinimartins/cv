@@ -80,6 +80,23 @@ export function isRateLimited(count, max = RATE_LIMIT.max) {
   return count > max;
 }
 
+const SITEVERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
+
+/**
+ * Valida o token do Turnstile no servidor. Sem TURNSTILE_SECRET configurado,
+ * a verificação é desligada (o site continua funcionando até o widget ser criado).
+ */
+export async function verifyTurnstile(token, secret, ip, fetchImpl = fetch) {
+  if (!secret) return true;
+  if (typeof token !== 'string' || token === '') return false;
+  const body = new URLSearchParams({ secret, response: token });
+  if (ip && ip !== 'unknown') body.set('remoteip', ip);
+  const res = await fetchImpl(SITEVERIFY_URL, { method: 'POST', body });
+  if (!res.ok) return false;
+  const json = await res.json();
+  return json?.success === true;
+}
+
 export default {
   async fetch(request, env) {
     const allowedOrigin = env.ALLOWED_ORIGIN || 'https://vinimartins.github.io';
@@ -104,6 +121,14 @@ export default {
     }
     const errors = validatePayload(data);
     if (errors.length) return new Response(JSON.stringify({ error: 'validation', fields: errors }), { status: 422, headers });
+
+    let human = false;
+    try {
+      human = await verifyTurnstile(data.turnstileToken, env.TURNSTILE_SECRET, ip);
+    } catch {
+      human = false;
+    }
+    if (!human) return new Response('{"error":"captcha"}', { status: 403, headers });
 
     const lang = data.lang === 'en' ? 'en' : 'pt';
     const mail = buildEmail(data, lang);

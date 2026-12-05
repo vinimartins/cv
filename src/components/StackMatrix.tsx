@@ -1,4 +1,5 @@
 import { Language, PortfolioCopy } from '../types/portfolio';
+import { GlossaryText } from './GlossaryText';
 
 interface StackMatrixProps {
   stack: PortfolioCopy['stack'];
@@ -60,7 +61,7 @@ export function StackMatrix({ stack, lang }: StackMatrixProps) {
                         aria-hidden="true"
                         className="h-1 w-1 shrink-0 rounded-full bg-slate-400 dark:bg-slate-500"
                       />
-                      <span>{tech}</span>
+                      <span><GlossaryText text={tech} lang={lang} /></span>
                     </li>
                   ))}
                 </ul>
