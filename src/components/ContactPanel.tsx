@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { CheckCircle2, MessageSquare, Mail } from 'lucide-react';
 import { Language } from '../types/portfolio';
 import { PROFILE_LINKS } from '../data/portfolioContent';
+import { TurnstileWidget } from './TurnstileWidget';
 import {
   buildMailtoUrl,
   buildWhatsappText,
@@ -46,6 +47,7 @@ const COPY = {
 } as const;
 
 const CONTACT_ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined;
+const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined;
 
 type SendState = 'idle' | 'sending' | 'sent' | 'whatsapp' | 'fallback';
 
@@ -59,6 +61,8 @@ export function ContactPanel({ lang }: { lang: Language }) {
   const [form, setForm] = useState<ContactRequest>(EMPTY);
   const [submitted, setSubmitted] = useState(false);
   const [sendState, setSendState] = useState<SendState>('idle');
+  const [captchaToken, setCaptchaToken] = useState('');
+  const [widgetKey, setWidgetKey] = useState(0);
   const errors = validateContactRequest(form);
   const valid = Object.keys(errors).length === 0;
 
@@ -66,18 +70,27 @@ export function ContactPanel({ lang }: { lang: Language }) {
     setForm((prev) => ({ ...prev, [key]: value }));
 
   // Envia o contato pelo endpoint (e-mail para o dono). Não lança erro: devolve sucesso.
+  // O token do Turnstile vale para um único envio: depois de cada tentativa, o widget é recriado.
+  const resetCaptcha = () => {
+    setCaptchaToken('');
+    setWidgetKey((k) => k + 1);
+  };
+
   const sendToEndpoint = async (): Promise<boolean> => {
     if (!CONTACT_ENDPOINT) return false;
+    let ok = false;
     try {
       const res = await fetch(CONTACT_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, lang, website: '' }),
+        body: JSON.stringify({ ...form, lang, website: '', turnstileToken: captchaToken }),
       });
-      return res.ok;
+      ok = res.ok;
     } catch {
-      return false;
+      ok = false;
     }
+    if (TURNSTILE_SITE_KEY) resetCaptcha();
+    return ok;
   };
 
   // Qualquer botão deve gerar o e-mail para o dono, para não perder o lead.
@@ -175,6 +188,11 @@ export function ContactPanel({ lang }: { lang: Language }) {
         )}
         {sendState === 'fallback' && (
           <p role="status" className="text-sm text-amber-700 dark:text-amber-400 sm:col-span-2">{t.fallback}</p>
+        )}
+        {TURNSTILE_SITE_KEY && (
+          <div className="sm:col-span-2">
+            <TurnstileWidget key={widgetKey} siteKey={TURNSTILE_SITE_KEY} lang={lang} onToken={setCaptchaToken} />
+          </div>
         )}
         <p className="text-xs text-slate-500 dark:text-slate-400 sm:col-span-2">{t.privacy}</p>
       </form>

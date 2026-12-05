@@ -42,3 +42,31 @@ test('limite por IP bloqueia após o máximo na janela', async () => {
   assert.equal(isRateLimited(6), true);
   assert.equal(await bumpRateCounter(cache, '5.6.7.8'), 1);
 });
+
+
+import { verifyTurnstile } from './handler.mjs';
+
+test('verifyTurnstile: sem segredo, não exige token', async () => {
+  assert.equal(await verifyTurnstile(undefined, '', '1.2.3.4'), true);
+});
+
+test('verifyTurnstile: sem token com segredo configurado, recusa', async () => {
+  assert.equal(await verifyTurnstile('', 'secret', '1.2.3.4'), false);
+});
+
+test('verifyTurnstile: aceita quando o Cloudflare responde success', async () => {
+  let sent;
+  const fakeFetch = async (url, init) => {
+    sent = { url, body: init.body.toString() };
+    return { ok: true, json: async () => ({ success: true }) };
+  };
+  assert.equal(await verifyTurnstile('tok', 'sec', '1.2.3.4', fakeFetch), true);
+  assert.match(sent.url, /siteverify$/);
+  assert.match(sent.body, /secret=sec/);
+  assert.match(sent.body, /response=tok/);
+});
+
+test('verifyTurnstile: recusa quando o Cloudflare responde falha', async () => {
+  const fakeFetch = async () => ({ ok: true, json: async () => ({ success: false }) });
+  assert.equal(await verifyTurnstile('tok', 'sec', '1.2.3.4', fakeFetch), false);
+});

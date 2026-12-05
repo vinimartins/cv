@@ -39,7 +39,7 @@ export class ChunkErrorBoundary extends Component<Props, State> {
     const pt = this.props.lang === 'pt';
     return (
       <div role="alert" className="mx-auto max-w-3xl px-4 py-12 text-center text-sm text-slate-600 dark:text-slate-400">
-        <p>{pt ? 'Não foi possível carregar esta seção.' : 'This section could not be loaded.'}</p>
+        <p>{pt ? 'Não foi possível carregar esta seção. Talvez uma nova versão do site tenha sido publicada.' : 'This section could not be loaded. A new version of the site may have been published.'}</p>
         <button
           type="button"
           onClick={() => {
@@ -48,7 +48,7 @@ export class ChunkErrorBoundary extends Component<Props, State> {
           }}
           className="mt-4 rounded-lg border border-slate-300 px-4 py-2 font-medium text-slate-800 dark:border-slate-700 dark:text-slate-100"
         >
-          {pt ? 'Recarregar página' : 'Reload page'}
+          {pt ? 'Recarregar para ver a versão atual' : 'Reload to see the latest version'}
         </button>
       </div>
     );

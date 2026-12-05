@@ -34,6 +34,13 @@ export const GLOSSARY: GlossaryEntry[] = [
   { pattern: 'lint', en: 'An automatic checker for code style and common errors.', pt: 'Verificador automático de estilo e erros comuns no código.' },
   { pattern: 'JSONL', en: 'A file format with one JSON record per line.', pt: 'Formato de arquivo com um registro JSON por linha.' },
   { pattern: 'LLMs?', en: 'Large language model, such as Claude or GPT.', pt: 'Modelo de linguagem de grande porte, como Claude ou GPT.' },
+  { pattern: 'Hono', en: 'A small web framework for APIs that runs on edge platforms like Cloudflare Workers.', pt: 'Framework web leve para APIs, que roda em plataformas de borda como o Cloudflare Workers.' },
+  { pattern: 'Vitest', en: 'A fast test runner that checks code automatically.', pt: 'Ferramenta rápida que executa testes automaticamente no código.' },
+  { pattern: 'Docker', en: 'Packages an app with everything it needs, so it runs the same everywhere.', pt: 'Empacota a aplicação com tudo o que ela precisa, para rodar igual em qualquer lugar.' },
+  { pattern: 'pnpm', en: 'A package manager that installs project dependencies efficiently.', pt: 'Gerenciador de pacotes que instala as dependências do projeto de forma eficiente.' },
+  { pattern: 'React Query', en: 'A library that fetches, caches and updates data in React apps.', pt: 'Biblioteca que busca, guarda em cache e atualiza dados em apps React.' },
+  { pattern: 'Dependency Injection|injeção de dependência', en: 'Components receive their dependencies from outside, which makes them easier to test and replace.', pt: 'Os componentes recebem suas dependências de fora, o que facilita testar e trocar partes do sistema.' },
+  { pattern: 'Model Routing', en: 'Choosing which AI model handles each task, based on its type and risk.', pt: 'Escolha de qual modelo de IA atende cada tarefa, conforme o tipo e o risco.' },
   { pattern: 'fallback', en: 'A backup option used when the main one fails.', pt: 'Opção de reserva usada quando a principal falha.' },
   { pattern: 'Sentry', en: 'A service that monitors applications and reports failures.', pt: 'Serviço que monitora aplicações e reporta falhas.' },
 ];
