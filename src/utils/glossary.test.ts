@@ -23,3 +23,10 @@ test('prefere o termo mais longo e usa a explicação do idioma', () => {
 test('texto sem termos vira um único trecho', () => {
   assert.deepEqual(segmentText('Olá mundo', 'pt'), [{ text: 'Olá mundo' }]);
 });
+
+test('explica só a primeira ocorrência de cada termo', () => {
+  const segs = segmentText('RLS e depois RLS de novo', 'pt');
+  assert.equal(segs.filter((s) => s.explanation).length, 1);
+  const all = segmentText('RLS e depois RLS de novo', 'pt', false);
+  assert.equal(all.filter((s) => s.explanation).length, 2);
+});

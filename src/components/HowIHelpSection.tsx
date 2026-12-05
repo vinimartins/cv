@@ -94,13 +94,13 @@ export function HowIHelpSection({ lang }: { lang: Language }) {
         <div className="rounded-xl border border-slate-200 p-6 dark:border-slate-800">
           <h3 className="font-semibold text-slate-900 dark:text-slate-100">{t.forCompaniesTitle}</h3>
           <ul className="mt-3 space-y-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-            {t.forCompanies.map((item) => <li key={item}>• {item}</li>)}
+            {t.forCompanies.map((item) => <li key={item} className="flex gap-2"><span aria-hidden="true" className="text-cyan-600 dark:text-cyan-400">•</span><span>{item}</span></li>)}
           </ul>
         </div>
         <div className="rounded-xl border border-slate-200 p-6 dark:border-slate-800">
           <h3 className="font-semibold text-slate-900 dark:text-slate-100">{t.forVisitorsTitle}</h3>
           <ul className="mt-3 space-y-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-            {t.forVisitors.map((item) => <li key={item}>• {item}</li>)}
+            {t.forVisitors.map((item) => <li key={item} className="flex gap-2"><span aria-hidden="true" className="text-cyan-600 dark:text-cyan-400">•</span><span>{item}</span></li>)}
           </ul>
         </div>
       </div>

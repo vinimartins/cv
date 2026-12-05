@@ -303,7 +303,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioCopy> = {
       hexatriageLabel: 'HexaTriage',
       linkedinLabel: 'LinkedIn',
       visualCaptionTitle: 'Sistemas Hexagonais & Malha de Agentes',
-      visualCaptionSubtitle: 'Ports & Adapters · Roteamento Multi-LLM · Human-in-the-Loop',
+      visualCaptionSubtitle: 'Portas e adaptadores · Roteamento Multi-LLM · Aprovação humana',
       stats: [
         { value: '7+ Anos', label: 'em Engenharia de Software & Sistemas' },
         { value: 'Multi-LLM', label: 'Roteamento (Anthropic Claude + OpenAI Codex)' },
@@ -380,7 +380,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioCopy> = {
             'Desenvolveu a orquestração de agentes SMITH/AEEComando com roteamento multi-LLM (Claude & OpenAI Codex) e fallback automático.',
             'Estruturou monorepo Hexagonal 100% tipado em TypeScript separando regras puras de domínio dos adaptadores de infraestrutura.',
             'Implementou React + Hono em Cloudflare Workers com banco Supabase/PostgreSQL protegido por políticas estritas de Row-Level Security (RLS).',
-            'Automatizou validação em CI com suítes Vitest, type-checking estrito e checkpoints human-in-the-loop para migrações de banco.',
+            'Automatizou validação em CI com suítes Vitest, type-checking estrito e checkpoints de aprovação humana para migrações de banco.',
           ],
         },
         {
@@ -441,8 +441,8 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioCopy> = {
             'OpenCode',
             'LLM APIs',
             'Orquestração de Agentes',
-            'Roteamento & Fallback de Modelos',
-            'Fluxos Human-in-the-Loop',
+            'Roteamento e fallback de modelos',
+            'Fluxos com aprovação humana',
           ],
         },
         {
@@ -467,7 +467,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioCopy> = {
             'Hono',
             'Cloudflare Workers',
             'APIs REST',
-            'Arquitetura Hexagonal (Ports & Adapters)',
+            'Arquitetura hexagonal (portas e adaptadores)',
             'Injeção de Dependência',
           ],
         },
@@ -520,7 +520,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioCopy> = {
           focus: 'Fundamentos de engenharia de software, bancos relacionais e projeto de sistemas',
         },
       ],
-      contactTitle: 'Iniciar uma Conversa',
+      contactTitle: 'Contato direto',
       contactSubtitle:
         'Entre em contato diretamente para vagas de engenharia, consultoria de arquitetura ou colaborações técnicas.',
       emailLabel: 'E-mail',
