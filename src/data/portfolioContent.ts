@@ -17,7 +17,6 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioCopy> = {
   en: {
     langLabel: 'EN',
     nav: {
-      architecture: 'Architecture',
       experience: 'Experience',
       projects: 'Projects',
       stack: 'Stack',
@@ -36,7 +35,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioCopy> = {
       headlineAccentB: 'Multi-Agent Orchestration.',
       subheadline:
         'Full-Stack Developer & Founder of AEEPET. I architect TypeScript/React/PostgreSQL systems powered by autonomous agent pipelines (Claude & OpenAI), hexagonal architecture, and human-in-the-loop safety.',
-      primaryCta: 'Explore SMITH Architecture',
+      primaryCta: 'See How I Can Help',
       resumeButton: 'Download Resume',
       resumeEnglish: 'English PDF',
       resumePortuguese: 'Português PDF',
@@ -277,7 +276,6 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioCopy> = {
   pt: {
     langLabel: 'PT',
     nav: {
-      architecture: 'Arquitetura',
       experience: 'Experiência',
       projects: 'Projetos',
       stack: 'Stack',
@@ -296,7 +294,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioCopy> = {
       headlineAccentB: 'Orquestração Multi-Agente.',
       subheadline:
         'Desenvolvedor Full Stack e Fundador da AEEPET. Projeto sistemas em TypeScript, React e PostgreSQL potencializados por pipelines de agentes autônomos (Claude & OpenAI), arquitetura hexagonal e aprovação humana.',
-      primaryCta: 'Explorar Arquitetura SMITH',
+      primaryCta: 'Veja como posso ajudar',
       resumeButton: 'Baixar Currículo',
       resumeEnglish: 'English PDF',
       resumePortuguese: 'Português PDF',

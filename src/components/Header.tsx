@@ -25,7 +25,6 @@ export function Header({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
-    { href: '#architecture', label: nav.architecture },
     { href: '#projects', label: nav.projects },
     { href: '#experience', label: nav.experience },
     { href: '#stack', label: nav.stack },

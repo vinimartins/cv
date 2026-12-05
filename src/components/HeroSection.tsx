@@ -215,7 +215,7 @@ export function HeroSection({ hero, lang, theme, onDownloadResume }: HeroSection
             {/* Primary & Secondary Actions */}
             <div className="mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3">
               <a
-                href="#architecture"
+                href="#how-i-help"
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-cyan-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-cyan-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 dark:bg-cyan-500 dark:text-slate-950 dark:hover:bg-cyan-400 dark:focus-visible:ring-cyan-300 whitespace-nowrap shrink-0"
               >
                 <span>{hero.primaryCta}</span>

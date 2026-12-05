@@ -41,7 +41,6 @@ export interface EducationItem {
 export interface PortfolioCopy {
   langLabel: string;
   nav: {
-    architecture: string;
     experience: string;
     projects: string;
     stack: string;
