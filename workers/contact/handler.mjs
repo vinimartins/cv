@@ -143,16 +143,8 @@ export default {
       html: mail.html,
     };
     try {
-      // Tenta com cópia ao contratante. No plano gratuito do Cloudflare, só
-      // destinatários verificados são aceitos; nesse caso reenvia só ao dono.
-      let result;
-      try {
-        result = await env.EMAIL.send({ ...base, cc: replyTo });
-      } catch (e) {
-        if (e?.code !== 'E_RECIPIENT_PLAN_RESTRICTED') throw e;
-        console.warn('cc_skipped_plan_restricted');
-        result = await env.EMAIL.send(base);
-      }
+      // Envia só ao dono: o visitante não recebe cópia.
+      const result = await env.EMAIL.send(base);
       if (!result?.messageId) return new Response('{"error":"provider"}', { status: 502, headers });
     } catch (e) {
       // Não registra conteúdo do formulário; só o código de erro.

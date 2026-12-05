@@ -37,11 +37,11 @@ test('URL do WhatsApp codifica o texto', () => {
   assert.equal(url, 'https://wa.me/5511971919069?text=ol%C3%A1%20%26%20tchau');
 });
 
-test('mailto envia para o dono com cópia para o contratante', () => {
+test('mailto envia só para o dono, sem cópia ao visitante', () => {
   const url = buildMailtoUrl('vinimanara@hotmail.com', base, 'pt');
   assert.ok(url.startsWith('mailto:vinimanara@hotmail.com?'));
   const params = new URLSearchParams(url.split('?')[1]);
-  assert.equal(params.get('cc'), 'ana@acme.com.br');
+  assert.equal(params.get('cc'), null);
   assert.match(params.get('subject') ?? '', /Ana Souza/);
   assert.ok(!url.includes('+'), 'espaços devem ser %20');
 });

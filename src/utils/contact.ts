@@ -63,7 +63,7 @@ export function buildMailtoUrl(recipient: string, req: ContactRequest, lang: Lan
     ? `Contato pelo portfólio: ${req.name.trim()}`
     : `Portfolio contact: ${req.name.trim()}`;
   const body = buildWhatsappText(req, lang).replace(/\*/g, '');
-  const params = new URLSearchParams({ cc: req.email.trim(), subject, body });
+  const params = new URLSearchParams({ subject, body });
   // URLSearchParams usa "+" para espaço; mailto aceita %20.
   return `mailto:${recipient}?${params.toString().replace(/\+/g, '%20')}`;
 }
