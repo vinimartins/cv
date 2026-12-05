@@ -1,7 +1,9 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { CheckCircle2, MessageSquare, Mail } from 'lucide-react';
 import { Language } from '../types/portfolio';
 import { PROFILE_LINKS } from '../data/portfolioContent';
+import { COUNTRIES, countryName, defaultCountryFor, dialCodeFor } from '../data/countries';
+import { buildPhone } from '../utils/phone';
 import { TurnstileWidget } from './TurnstileWidget';
 import {
   buildMailtoUrl,
@@ -18,7 +20,8 @@ const COPY = {
     title: 'Start a Conversation',
     subtitle: 'Tell me about the role or project. Your message opens in WhatsApp or your email app, already formatted.',
     name: 'Name', company: 'Company (optional)', email: 'Email', phone: 'Phone (optional)',
-    topic: 'Topic', message: 'Message',
+    topic: 'Topic', message: 'Message', country: 'Country',
+    phoneError: 'The phone number looks incomplete. Enter the number with the area code (10 to 15 digits in total).',
     consent: 'I agree that my details are used only to reply to this message (LGPD).',
     whatsapp: 'Send via WhatsApp', email_btn: 'Send by email',
     topics: { job: 'Job opportunity', project: 'Project', consulting: 'Consulting', other: 'Other' } as Record<ContactTopic, string>,
@@ -33,7 +36,8 @@ const COPY = {
     title: 'Vamos Conversar',
     subtitle: 'Conte sobre a vaga ou projeto. Sua mensagem abre no WhatsApp ou no seu app de e-mail, já formatada.',
     name: 'Nome', company: 'Empresa (opcional)', email: 'E-mail', phone: 'Telefone (opcional)',
-    topic: 'Assunto', message: 'Mensagem',
+    topic: 'Assunto', message: 'Mensagem', country: 'País',
+    phoneError: 'O telefone parece incompleto. Informe o número com DDD (de 10 a 15 dígitos no total).',
     consent: 'Concordo que meus dados sejam usados apenas para responder esta mensagem (LGPD).',
     whatsapp: 'Enviar pelo WhatsApp', email_btn: 'Enviar por e-mail',
     topics: { job: 'Vaga', project: 'Projeto', consulting: 'Consultoria', other: 'Outro' } as Record<ContactTopic, string>,
@@ -63,7 +67,17 @@ export function ContactPanel({ lang }: { lang: Language }) {
   const [sendState, setSendState] = useState<SendState>('idle');
   const [captchaToken, setCaptchaToken] = useState('');
   const [widgetKey, setWidgetKey] = useState(0);
-  const errors = validateContactRequest(form);
+  const [phoneCountry, setPhoneCountry] = useState(() => defaultCountryFor(lang, navigator.language));
+  const [phoneNumber, setPhoneNumber] = useState('');
+  const countryTouched = useRef(false);
+  const phone = buildPhone(dialCodeFor(phoneCountry), phoneNumber);
+  const request: ContactRequest = { ...form, phone };
+  const errors = validateContactRequest(request);
+
+  // Enquanto o visitante não escolher o país, acompanha o idioma (ex.: pt → Brasil).
+  useEffect(() => {
+    if (!countryTouched.current) setPhoneCountry(defaultCountryFor(lang, navigator.language));
+  }, [lang]);
   const valid = Object.keys(errors).length === 0;
 
   const set = <K extends keyof ContactRequest>(key: K, value: ContactRequest[K]) =>
@@ -83,7 +97,7 @@ export function ContactPanel({ lang }: { lang: Language }) {
       const res = await fetch(CONTACT_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, lang, website: '', turnstileToken: captchaToken }),
+        body: JSON.stringify({ ...request, lang, website: '', turnstileToken: captchaToken }),
       });
       ok = res.ok;
     } catch {
@@ -100,18 +114,18 @@ export function ContactPanel({ lang }: { lang: Language }) {
     setSubmitted(true);
     if (!valid) return;
     setSendState('sending');
-    window.open(buildWhatsappUrl(PROFILE_LINKS.whatsappUrl, buildWhatsappText(form, lang)), '_blank', 'noopener,noreferrer');
+    window.open(buildWhatsappUrl(PROFILE_LINKS.whatsappUrl, buildWhatsappText(request, lang)), '_blank', 'noopener,noreferrer');
     const ok = await sendToEndpoint();
     setSendState(ok ? 'whatsapp' : 'fallback');
     if (!ok) {
       // Sem endpoint ou com falha: garante o e-mail pelo app do visitante.
-      window.location.href = buildMailtoUrl(PROFILE_LINKS.email, form, lang);
+      window.location.href = buildMailtoUrl(PROFILE_LINKS.email, request, lang);
     }
   };
 
   const openMailFallback = () => {
     setSendState('fallback');
-    window.location.href = buildMailtoUrl(PROFILE_LINKS.email, form, lang);
+    window.location.href = buildMailtoUrl(PROFILE_LINKS.email, request, lang);
   };
 
   const openEmail = async () => {
@@ -147,10 +161,39 @@ export function ContactPanel({ lang }: { lang: Language }) {
           {t.email} *
           <input className={inputClass} type="email" autoComplete="email" value={form.email} onChange={(e) => set('email', e.target.value)} aria-invalid={!!showError('email')} />
         </label>
-        <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
-          {t.phone}
-          <input className={inputClass} type="tel" autoComplete="tel" value={form.phone} onChange={(e) => set('phone', e.target.value)} />
-        </label>
+        <div className="text-sm font-medium text-slate-700 dark:text-slate-300">
+          <span>{t.phone}</span>
+          <div className="mt-1 grid grid-cols-[minmax(0,11rem)_1fr] gap-2">
+            <label className="sr-only" htmlFor="contact-country">{t.country}</label>
+            <select
+              id="contact-country"
+              className={`${inputClass} mt-0`}
+              value={phoneCountry}
+              onChange={(e) => {
+                countryTouched.current = true;
+                setPhoneCountry(e.target.value);
+              }}
+            >
+              {COUNTRIES.map((c) => (
+                <option key={c.code} value={c.code}>
+                  {countryName(c.code, lang)} (+{c.dial})
+                </option>
+              ))}
+            </select>
+            <label className="sr-only" htmlFor="contact-phone">{t.phone}</label>
+            <input
+              id="contact-phone"
+              className={`${inputClass} mt-0`}
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel-national"
+              placeholder={phoneCountry === 'BR' ? '11 91234-5678' : ''}
+              value={phoneNumber}
+              onChange={(e) => setPhoneNumber(e.target.value)}
+              aria-invalid={!!showError('phone')}
+            />
+          </div>
+        </div>
         <label className="text-sm font-medium text-slate-700 dark:text-slate-300 sm:col-span-2">
           {t.topic}
           <select className={inputClass} value={form.topic} onChange={(e) => set('topic', e.target.value as ContactTopic)}>
@@ -170,6 +213,9 @@ export function ContactPanel({ lang }: { lang: Language }) {
 
         {submitted && !valid && (
           <p role="alert" className="text-sm text-rose-600 dark:text-rose-400 sm:col-span-2">{t.errors}</p>
+        )}
+        {submitted && showError('phone') && (
+          <p role="alert" className="text-sm text-rose-600 dark:text-rose-400 sm:col-span-2">{t.phoneError}</p>
         )}
 
         <div className="flex flex-wrap gap-3 sm:col-span-2">

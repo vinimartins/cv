@@ -1,4 +1,5 @@
 import type { Language } from '../types/portfolio';
+import { phoneDigitsValid } from './phone';
 
 export const CONTACT_TOPICS = ['job', 'project', 'consulting', 'other'] as const;
 export type ContactTopic = (typeof CONTACT_TOPICS)[number];
@@ -14,7 +15,7 @@ export interface ContactRequest {
   website?: string;
 }
 
-export type ContactErrors = Partial<Record<'name' | 'email' | 'message' | 'consent', true>>;
+export type ContactErrors = Partial<Record<'name' | 'email' | 'phone' | 'message' | 'consent', true>>;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -23,6 +24,7 @@ export function validateContactRequest(req: ContactRequest): ContactErrors {
   if (req.name.trim().length < 2) errors.name = true;
   if (!EMAIL_RE.test(req.email.trim())) errors.email = true;
   if (req.message.trim().length < 10) errors.message = true;
+  if (req.phone.trim() !== '' && !phoneDigitsValid(req.phone)) errors.phone = true;
   if (!req.consent) errors.consent = true;
   return errors;
 }

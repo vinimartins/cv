@@ -19,3 +19,13 @@ test('limites da caixa são incluídos', () => {
   assert.equal(isInBrazil(5.27, -34.79), true);
   assert.equal(isInBrazil(5.3, -50), false);
 });
+
+import { languageFromBrowserHints } from './locale.ts';
+
+test('idioma sugerido pelo fuso horário do Brasil ou pelo navegador em português', () => {
+  assert.equal(languageFromBrowserHints(['en-US'], 'America/Sao_Paulo'), 'pt');
+  assert.equal(languageFromBrowserHints(['pt-BR'], 'Europe/Paris'), 'pt');
+  assert.equal(languageFromBrowserHints(['pt'], undefined), 'pt');
+  assert.equal(languageFromBrowserHints(['en-US'], 'Europe/London'), null);
+  assert.equal(languageFromBrowserHints([], undefined), null);
+});
