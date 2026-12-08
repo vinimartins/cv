@@ -34,7 +34,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioCopy> = {
       headlineConnector: '&',
       headlineAccentB: 'Multi-Agent Orchestration.',
       subheadline:
-        'I build systems where several AI agents work together across multiple applications. At AEEPET, a live platform with scheduling, payments and online courses, agents coordinate tasks across the apps, choose the right model (Claude or OpenAI), and a person approves every sensitive change.',
+        'I build AI agent systems that route tasks between model providers, fall back automatically when one fails, and ask for human approval before sensitive changes. At AEEPET, a live platform with scheduling, payments and online courses, this runs in a monorepo of six applications.',
       primaryCta: 'See How I Can Help',
       resumeButton: 'Download Resume',
       resumeEnglish: 'English PDF',
@@ -62,7 +62,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioCopy> = {
           role: 'Founder & Full-Stack Engineer',
           period: 'Sep 2023 – Present',
           summary:
-            'A live platform at aeepet.com.br with six applications in one monorepo: pet training, pet hotel, online courses, family management, a central API and an architecture portal. AI agents coordinate tasks across these apps: they pick the most suitable model (Claude or OpenAI), recover from failures automatically and ask for human approval before sensitive changes.',
+            'A live platform at aeepet.com.br with six applications in one monorepo: pet training, pet hotel, online courses, family management, a central API and an architecture portal. AI agents route tasks between model providers, fall back automatically when one fails, and ask for human approval before sensitive changes.',
           architectureNote:
             `Version ${aeepetMetrics.version}. pnpm/Turborepo monorepo with hexagonal architecture: a pure domain, with boundaries enforced by dependency-cruiser in lint. The Hono API Gateway runs on Cloudflare Workers (${aeepetMetrics.workers} workers in total), and the database is Supabase/PostgreSQL with ${aeepetMetrics.migrations} versioned migrations, RLS and LGPD controls.`,
           tags: [
@@ -293,7 +293,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioCopy> = {
       headlineConnector: '&',
       headlineAccentB: 'Orquestração Multi-Agente.',
       subheadline:
-        'Eu construo sistemas em que vários agentes de IA trabalham juntos em várias aplicações. No AEEPET, uma plataforma real com agendamentos, pagamentos e cursos online, agentes coordenam tarefas entre os apps, escolhem o modelo adequado (Claude ou OpenAI) e uma pessoa aprova cada mudança sensível.',
+        'Construo sistemas de agentes de IA que roteiam tarefas entre provedores de modelo, fazem fallback quando um falha e pedem aprovação humana antes de mudanças sensíveis. No AEEPET, uma plataforma real com agendamentos, pagamentos e cursos online, isso roda num monorepo de seis aplicações.',
       primaryCta: 'Veja como posso ajudar',
       resumeButton: 'Baixar Currículo',
       resumeEnglish: 'English PDF',
@@ -321,7 +321,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioCopy> = {
           role: 'Fundador & Engenheiro Full-Stack',
           period: 'Set 2023 – Atual',
           summary:
-            'Plataforma real em aeepet.com.br com seis aplicações em um único monorepo: adestramento, hotel pet, cursos, gestão familiar, uma API central e um portal de arquitetura. Agentes de IA coordenam tarefas entre elas: escolhem o modelo mais adequado (Claude ou OpenAI), contornam falhas automaticamente e pedem aprovação humana antes de mudanças sensíveis.',
+            'Plataforma real em aeepet.com.br com seis aplicações em um único monorepo: adestramento, hotel pet, cursos, gestão familiar, uma API central e um portal de arquitetura. Agentes de IA roteiam tarefas entre provedores de modelo, fazem fallback quando um falha e pedem aprovação humana antes de mudanças sensíveis.',
           architectureNote:
             `Versão ${aeepetMetrics.version}. Monorepo pnpm/Turborepo com arquitetura hexagonal: o domínio é puro e as fronteiras são verificadas por dependency-cruiser no lint. A API Gateway em Hono roda em Cloudflare Workers, com ${aeepetMetrics.workers} workers no total, e o banco é Supabase/PostgreSQL com ${aeepetMetrics.migrations} migrações versionadas, RLS e LGPD.`,
           tags: [
