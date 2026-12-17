@@ -26,8 +26,12 @@ test('resume filenames and localized section headers match language', () => {
     .map((line) => line.text)
     .join('\n');
 
-  assert.ok(enText.includes('PROFESSIONAL EXPERIENCE'));
-  assert.ok(enText.includes('Artificial Intelligence and Machine Learning - UNINOVE'));
+  assert.ok(enText.includes('EXPERIENCE'));
+  assert.ok(enText.includes('dog hotel'));
+  assert.ok(enText.includes('Near-Earth Asteroids Tracker'));
+  assert.ok(!enText.includes('ranked #2'));
   assert.ok(ptText.includes('EXPERIENCIA PROFISSIONAL'));
-  assert.ok(ptText.includes('Inteligencia Artificial e Aprendizagem de Maquina - UNINOVE'));
+  assert.ok(ptText.includes('hotel para caes'));
+  assert.ok(ptText.includes('Organization Repo Manager'));
+  assert.ok(!ptText.includes('Aprendizagem de Maquina'));
 });
