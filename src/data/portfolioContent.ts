@@ -34,7 +34,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioCopy> = {
       headlineConnector: '&',
       headlineAccentB: 'Multi-Agent Orchestration.',
       subheadline:
-        'I build AI agent systems that route tasks between model providers, fall back automatically when one fails, and ask for human approval before sensitive changes. At AEEPET, a live platform with scheduling, payments and online courses, this runs in a monorepo of six applications.',
+        'I build AI agent systems that route tasks between model providers, fall back automatically when one fails, and ask for human approval before sensitive changes. At AEEPET, a live platform with scheduling, payments and online courses, this runs in a monorepo of six applications. Today I also run a dog hotel and an online and in-person dog training platform — the same operation the software serves every day.',
       primaryCta: 'See How I Can Help',
       resumeButton: 'Download Resume',
       resumeEnglish: 'English PDF',
@@ -62,7 +62,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioCopy> = {
           role: 'Founder & Full-Stack Engineer',
           period: 'Sep 2023 – Present',
           summary:
-            'A live platform at aeepet.com.br with six applications in one monorepo: pet training, pet hotel, online courses, family management, a central API and an architecture portal. AI agents route tasks between model providers, fall back automatically when one fails, and ask for human approval before sensitive changes.',
+            'A live platform at aeepet.com.br with six applications in one monorepo: a dog hotel, online and in-person dog training, online courses, family management, a central API and an architecture portal. AI agents route tasks between model providers, fall back automatically when one fails, and ask for human approval before sensitive changes.',
           architectureNote:
             `Version ${aeepetMetrics.version}. pnpm/Turborepo monorepo with hexagonal architecture: a pure domain, with boundaries enforced by dependency-cruiser in lint. The Hono API Gateway runs on Cloudflare Workers (${aeepetMetrics.workers} workers in total), and the database is Supabase/PostgreSQL with ${aeepetMetrics.migrations} versioned migrations, RLS and LGPD controls.`,
           tags: [
@@ -99,6 +99,30 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioCopy> = {
           ],
           linkLabel: 'Ver repositório no GitHub',
           href: 'https://github.com/vinimartins/hexatriage',
+        },
+        {
+          id: 'nasa-project',
+          title: 'Near-Earth Asteroids Tracker',
+          role: 'Creator',
+          period: 'Open source',
+          summary:
+            'Lists asteroids that passed near Earth in a 7-day window, integrating the NASA API.',
+          architectureNote: 'React front end consuming the NASA API.',
+          tags: ['React', 'NASA API'],
+          linkLabel: 'View repository on GitHub',
+          href: 'https://github.com/vinimartins/NasaProject',
+        },
+        {
+          id: 'organization-repo-manager',
+          title: 'Organization Repo Manager',
+          role: 'Creator',
+          period: 'Open source',
+          summary:
+            'React page listing the repositories of the vinimanara organization via the GitHub API.',
+          architectureNote: 'React front end consuming the GitHub API.',
+          tags: ['React', 'GitHub API'],
+          linkLabel: 'View repository on GitHub',
+          href: 'https://github.com/vinimartins/PersonalRepo',
         },
       ],
     },
@@ -293,7 +317,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioCopy> = {
       headlineConnector: '&',
       headlineAccentB: 'Orquestração Multi-Agente.',
       subheadline:
-        'Construo sistemas de agentes de IA que roteiam tarefas entre provedores de modelo, fazem fallback quando um falha e pedem aprovação humana antes de mudanças sensíveis. No AEEPET, uma plataforma real com agendamentos, pagamentos e cursos online, isso roda num monorepo de seis aplicações.',
+        'Construo sistemas de agentes de IA que roteiam tarefas entre provedores de modelo, fazem fallback quando um falha e pedem aprovação humana antes de mudanças sensíveis. No AEEPET, uma plataforma real com agendamentos, pagamentos e cursos online, isso roda num monorepo de seis aplicações. Hoje também tenho um hotel para cães e uma plataforma de adestramento online e presencial — a mesma operação que o software atende todos os dias.',
       primaryCta: 'Veja como posso ajudar',
       resumeButton: 'Baixar Currículo',
       resumeEnglish: 'English PDF',
@@ -321,7 +345,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioCopy> = {
           role: 'Fundador & Engenheiro Full-Stack',
           period: 'Set 2023 – Atual',
           summary:
-            'Plataforma real em aeepet.com.br com seis aplicações em um único monorepo: adestramento, hotel pet, cursos, gestão familiar, uma API central e um portal de arquitetura. Agentes de IA roteiam tarefas entre provedores de modelo, fazem fallback quando um falha e pedem aprovação humana antes de mudanças sensíveis.',
+            'Plataforma real em aeepet.com.br com seis aplicações em um único monorepo: hotel para cães, adestramento online e presencial, cursos online, gestão familiar, uma API central e um portal de arquitetura. Agentes de IA roteiam tarefas entre provedores de modelo, fazem fallback quando um falha e pedem aprovação humana antes de mudanças sensíveis.',
           architectureNote:
             `Versão ${aeepetMetrics.version}. Monorepo pnpm/Turborepo com arquitetura hexagonal: o domínio é puro e as fronteiras são verificadas por dependency-cruiser no lint. A API Gateway em Hono roda em Cloudflare Workers, com ${aeepetMetrics.workers} workers no total, e o banco é Supabase/PostgreSQL com ${aeepetMetrics.migrations} migrações versionadas, RLS e LGPD.`,
           tags: [
@@ -358,6 +382,30 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioCopy> = {
           ],
           linkLabel: 'Ver repositório no GitHub',
           href: 'https://github.com/vinimartins/hexatriage',
+        },
+        {
+          id: 'nasa-project',
+          title: 'Near-Earth Asteroids Tracker',
+          role: 'Criador',
+          period: 'Código aberto',
+          summary:
+            'Lista asteroides que passaram perto da Terra numa janela de 7 dias, integrando a API da NASA.',
+          architectureNote: 'Front end em React consumindo a API da NASA.',
+          tags: ['React', 'NASA API'],
+          linkLabel: 'Ver repositório no GitHub',
+          href: 'https://github.com/vinimartins/NasaProject',
+        },
+        {
+          id: 'organization-repo-manager',
+          title: 'Organization Repo Manager',
+          role: 'Criador',
+          period: 'Código aberto',
+          summary:
+            'Página em React que lista os repositórios da organização vinimanara via API do GitHub.',
+          architectureNote: 'Front end em React consumindo a API do GitHub.',
+          tags: ['React', 'GitHub API'],
+          linkLabel: 'Ver repositório no GitHub',
+          href: 'https://github.com/vinimartins/PersonalRepo',
         },
       ],
     },
