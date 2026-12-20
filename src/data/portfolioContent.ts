@@ -82,22 +82,22 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioCopy> = {
         },
         {
           id: 'hexatriage',
-          title: 'HexaTriage — Inbox de Incidentes Sentry (self-hosted)',
-          role: 'Criador',
-          period: 'Em desenvolvimento & validação',
+          title: 'HexaTriage — Sentry Incident Triage with Draft PRs',
+          role: 'Creator',
+          period: 'Public MVP · pilot stage',
           summary:
-            'Inbox self-hosted que recebe alertas do Sentry, verifica a assinatura HMAC sobre o corpo bruto da requisição, minimiza e deduplica os incidentes e os exibe em uma interface protegida por token. Armazena em JSONL local ou em D1 no Cloudflare Workers.',
+            'Self-hosted incident triage: receives Sentry alerts (HMAC verified, redacted and deduplicated), diagnoses root cause with a bring-your-own-key model, validates a patch in a hardened sandbox and opens a draft Pull Request for human review — never auto-merged.',
           architectureNote:
-            'Diagnóstico automático de causa raiz, geração de patches e abertura de Pull Requests ainda estão em desenvolvimento; a fase atual valida o fluxo de ingestão e triagem.',
+            'Hexagonal TypeScript with BYOK providers (Anthropic, OpenAI, DeepSeek, Ollama), encrypted key vault, cost caps and 269 passing tests. Public synthetic demo and 5-minute install guide in the repo; real-world pilot gates are published honestly.',
           tags: [
             'TypeScript',
             'Node.js',
             'Cloudflare Workers',
-            'D1',
             'Sentry Webhooks',
-            'HMAC',
+            'BYOK LLMs',
+            'Docker Sandbox',
           ],
-          linkLabel: 'Ver repositório no GitHub',
+          linkLabel: 'View repository on GitHub',
           href: 'https://github.com/vinimartins/hexatriage',
         },
         {
@@ -366,20 +366,20 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioCopy> = {
         },
         {
           id: 'hexatriage',
-          title: 'HexaTriage — Inbox de Incidentes Sentry (self-hosted)',
+          title: 'HexaTriage — Triagem de Incidentes Sentry com PR em Rascunho',
           role: 'Criador',
-          period: 'Em desenvolvimento & validação',
+          period: 'MVP público · etapa de piloto',
           summary:
-            'Inbox self-hosted que recebe alertas do Sentry, verifica a assinatura HMAC sobre o corpo bruto da requisição, minimiza e deduplica os incidentes e os exibe em uma interface protegida por token. Armazena em JSONL local ou em D1 no Cloudflare Workers.',
+            'Triagem self-hosted de incidentes: recebe alertas do Sentry (HMAC verificado, redação e dedupe), diagnostica a causa raiz com modelo BYOK (chave do próprio usuário), valida o patch em sandbox endurecida e abre Pull Request em rascunho para revisão humana — nunca com merge automático.',
           architectureNote:
-            'Diagnóstico automático de causa raiz, geração de patches e abertura de Pull Requests ainda estão em desenvolvimento; a fase atual valida o fluxo de ingestão e triagem.',
+            'TypeScript hexagonal com provedores BYOK (Anthropic, OpenAI, DeepSeek, Ollama), cofre de chaves criptografado, teto de custo e 269 testes passando. Demo pública sintética e instalação em 5 minutos no repositório; gates do piloto real publicados com honestidade.',
           tags: [
             'TypeScript',
             'Node.js',
             'Cloudflare Workers',
-            'D1',
             'Sentry Webhooks',
-            'HMAC',
+            'LLMs BYOK',
+            'Sandbox Docker',
           ],
           linkLabel: 'Ver repositório no GitHub',
           href: 'https://github.com/vinimartins/hexatriage',
