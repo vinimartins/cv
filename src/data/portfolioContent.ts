@@ -106,11 +106,11 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioCopy> = {
           role: 'Creator',
           period: 'Open source',
           summary:
-            'Lists asteroids that passed near Earth in a 7-day window, integrating the NASA API.',
-          architectureNote: 'React front end consuming the NASA API.',
-          tags: ['React', 'NASA API'],
-          linkLabel: 'View repository on GitHub',
-          href: 'https://github.com/vinimartins/NasaProject',
+            'Interactive 3D/4D tracker of asteroids passing near Earth in a 7-day window, integrating NASA NeoWs and JPL orbital data with smart caching.',
+          architectureNote: 'React + Three.js front end; 12h cache, request deduplication and exponential backoff keep the NASA API from blocking.',
+          tags: ['React', 'Three.js', 'NASA NeoWs', 'JPL CNEOS'],
+          linkLabel: 'View project demo',
+          href: 'https://vinimartins.github.io/cv/nasa-demo.html',
         },
         {
           id: 'organization-repo-manager',
@@ -389,11 +389,11 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioCopy> = {
           role: 'Criador',
           period: 'Código aberto',
           summary:
-            'Lista asteroides que passaram perto da Terra numa janela de 7 dias, integrando a API da NASA.',
-          architectureNote: 'Front end em React consumindo a API da NASA.',
-          tags: ['React', 'NASA API'],
-          linkLabel: 'Ver repositório no GitHub',
-          href: 'https://github.com/vinimartins/NasaProject',
+            'Tracker interativo 3D/4D de asteroides que passam perto da Terra numa janela de 7 dias, integrando NASA NeoWs e dados orbitais do JPL com cache inteligente.',
+          architectureNote: 'Front end React + Three.js; cache de 12h, dedupe de requisições e backoff exponencial evitam bloqueio da API da NASA.',
+          tags: ['React', 'Three.js', 'NASA NeoWs', 'JPL CNEOS'],
+          linkLabel: 'Ver demonstração do projeto',
+          href: 'https://vinimartins.github.io/cv/nasa-demo.html',
         },
         {
           id: 'organization-repo-manager',
