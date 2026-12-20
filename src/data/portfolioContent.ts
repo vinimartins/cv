@@ -40,7 +40,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioCopy> = {
       resumeEnglish: 'English PDF',
       resumePortuguese: 'Português PDF',
       githubLabel: 'GitHub',
-      aeepetLabel: 'AEEPET ao vivo',
+      aeepetLabel: 'AEEPET live',
       hexatriageLabel: 'HexaTriage',
       linkedinLabel: 'LinkedIn',
       visualCaptionTitle: 'Hexagonal Systems & Agent Mesh',
@@ -86,7 +86,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioCopy> = {
           role: 'Creator',
           period: 'Public MVP · pilot stage',
           summary:
-            'Self-hosted incident triage: receives Sentry alerts (HMAC verified, redacted and deduplicated), diagnoses root cause with a bring-your-own-key model, validates a patch in a hardened sandbox and opens a draft Pull Request for human review — never auto-merged.',
+            'Self-hosted incident triage in two parts: the web service receives Sentry webhooks (HMAC verified, redacted and deduplicated into an incident queue), and the CLI processes that queue — diagnosing root cause with a bring-your-own-key model, validating a patch in a hardened sandbox and opening a draft Pull Request for human review, never auto-merged.',
           architectureNote:
             'Hexagonal TypeScript with BYOK providers (Anthropic, OpenAI, DeepSeek, Ollama), encrypted key vault, cost caps and 269 passing tests. Public synthetic demo and 5-minute install guide in the repo; real-world pilot gates are published honestly.',
           tags: [
@@ -370,7 +370,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioCopy> = {
           role: 'Criador',
           period: 'MVP público · etapa de piloto',
           summary:
-            'Triagem self-hosted de incidentes: recebe alertas do Sentry (HMAC verificado, redação e dedupe), diagnostica a causa raiz com modelo BYOK (chave do próprio usuário), valida o patch em sandbox endurecida e abre Pull Request em rascunho para revisão humana — nunca com merge automático.',
+            'Triagem self-hosted de incidentes em duas partes: o serviço web recebe webhooks do Sentry (HMAC verificado, redação e dedupe numa fila de incidentes) e a CLI processa essa fila — diagnostica a causa raiz com modelo BYOK (chave do próprio usuário), valida o patch em sandbox endurecida e abre Pull Request em rascunho para revisão humana, nunca com merge automático.',
           architectureNote:
             'TypeScript hexagonal com provedores BYOK (Anthropic, OpenAI, DeepSeek, Ollama), cofre de chaves criptografado, teto de custo e 269 testes passando. Demo pública sintética e instalação em 5 minutos no repositório; gates do piloto real publicados com honestidade.',
           tags: [
