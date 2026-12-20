@@ -1,6 +1,6 @@
 {
-  "version": "2.9.3",
-  "migrations": 414,
+  "version": "2.12.1",
+  "migrations": 432,
   "workers": 18,
-  "syncedAt": "2026-12-03"
+  "syncedAt": "2026-12-20"
 }
